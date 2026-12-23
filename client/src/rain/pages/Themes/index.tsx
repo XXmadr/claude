@@ -13,7 +13,7 @@ import {
     TableSwitchRow,
 } from "@metro/common/components";
 import initPlus from "@plugins/_core/painter/plus/stuff/loader";
-import { getCurrentTheme, installThemeFromInput, ThemeInfo,useThemes } from "@plugins/_core/painter/themes";
+import { getCurrentTheme, installThemeFromInput, installThemeFromJson, ThemeInfo,useThemes } from "@plugins/_core/painter/themes";
 import { useColorsPref } from "@plugins/_core/painter/themes/preferences";
 import { Author } from "@plugins/_core/painter/themes/types";
 import { updateColor } from "@plugins/_core/painter/themes/updater";
@@ -51,9 +51,10 @@ export default function Themes() {
                 }
             }}
             installAction={{
-                label: Strings.INSTALL_FROM_URL_OR_JSON,
+                label: Strings.INSTALL_THEME,
                 prompt: Strings.THEME_SOURCE_PROMPT,
                 validateInput: input => input.trim().startsWith("{") || isValidHttpUrl(input),
+                installFile: installThemeFromJson,
                 fetchFn: installThemeFromInput,
             }}
             items={themesList}

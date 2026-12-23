@@ -1,4 +1,5 @@
 import { findAssetId } from "@api/assets";
+import { isFilePickerSupported, pickTextFile } from "@api/native/filePicker";
 import { useSettings } from "@api/settings";
 import { dismissAlert, openAlert } from "@api/ui/alerts";
 import { ErrorBoundary, Search } from "@api/ui/components";
@@ -37,6 +38,8 @@ interface AddonPageProps<T extends object, I = any> {
         prompt?: string;
         // Defaults to only accepting http(s) URLs
         validateInput?: (input: string) => boolean;
+        // Adds a button that installs from the content of a chosen file
+        installFile?: (content: string) => Promise<void>;
         // Ignored when onPress is defined!
         fetchFn?: (url: string) => Promise<void>;
         onPress?: () => void;
@@ -54,20 +57,30 @@ interface AddonPageProps<T extends object, I = any> {
     ListFooterComponent?: ComponentType<any>;
 }
 
-function InputAlert(props: { label: string, prompt?: string, validateInput?: (input: string) => boolean, fetchFn: (url: string) => Promise<void>; }) {
+function InputAlert(props: { label: string, prompt?: string, validateInput?: (input: string) => boolean, installFile?: (content: string) => Promise<void>, fetchFn: (url: string) => Promise<void>; }) {
     const validateInput = props.validateInput ?? isValidHttpUrl;
     const [value, setValue] = React.useState("");
     const [error, setError] = React.useState("");
     const [isFetching, setIsFetching] = React.useState(false);
 
-    function onConfirmWrapper() {
-        setIsFetching(true);
+    const showFileButton = useMemo(() => props.installFile && isFilePickerSupported(), [props.installFile]);
 
-        props.fetchFn(value)
-            .then(() => dismissAlert("AddonInputAlert"))
-            .catch((e: unknown) => e instanceof Error ? setError(e.message) : String(e))
+    function install(getInput: () => Promise<string | null>, installFn: (input: string) => Promise<void>) {
+        setIsFetching(true);
+        setError("");
+
+        getInput()
+            .then(async input => {
+                // Cancelled by the user
+                if (input === null) return;
+                await installFn(input);
+                dismissAlert("AddonInputAlert");
+            })
+            .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
             .finally(() => setIsFetching(false));
     }
+
+    const onConfirmWrapper = () => install(async () => value, props.fetchFn);
 
     return <AlertModal
         title={props.label}
@@ -90,8 +103,16 @@ function InputAlert(props: { label: string, prompt?: string, validateInput?: (in
                 <ScrollView
                     horizontal={true}
                     showsHorizontalScrollIndicator={false}
-                    style={{ gap: 8 }}
+                    contentContainerStyle={{ gap: 8 }}
                 >
+                    {showFileButton && <Button
+                        size="sm"
+                        variant="tertiary"
+                        text={Strings.CHOOSE_FILE}
+                        icon={findAssetId("FileIcon")}
+                        disabled={isFetching}
+                        onPress={() => install(pickTextFile, props.installFile!)}
+                    />}
                     <Button
                         size="sm"
                         variant="tertiary"
@@ -181,9 +202,9 @@ export default function AddonPage<T extends object>({ CardComponent, ...props }:
 
     const onInstallPress = useCallback(() => {
         if (!props.installAction) return () => { };
-        const { label, prompt, validateInput, onPress, fetchFn } = props.installAction;
+        const { label, prompt, validateInput, installFile, onPress, fetchFn } = props.installAction;
         if (fetchFn) {
-            openAlert("AddonInputAlert", <InputAlert label={label ?? Strings.INSTALL} prompt={prompt} validateInput={validateInput} fetchFn={fetchFn} />);
+            openAlert("AddonInputAlert", <InputAlert label={label ?? Strings.INSTALL} prompt={prompt} validateInput={validateInput} installFile={installFile} fetchFn={fetchFn} />);
         } else {
             onPress?.();
         }

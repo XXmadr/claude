@@ -259,7 +259,8 @@ export async function installThemeFromJson(text: string) {
     let themeJSON: any;
 
     try {
-        themeJSON = JSON.parse(text);
+        // Files may start with a byte order mark, which trim() removes
+        themeJSON = JSON.parse(text.trim());
     } catch {
         throw new Error("This is not valid JSON");
     }
