@@ -9,7 +9,7 @@ import { create } from "zustand";
 import { createJSONStorage,persist } from "zustand/middleware";
 
 import initColors from "./colors";
-import { applyAndroidAlphaKeys, normalizeToHex } from "./parser";
+import { applyAndroidAlphaKeys, normalizeToHex, parseColorManifest } from "./parser";
 import { waitForColorsPrefHydration } from "./preferences";
 import { ThemeManifest } from "./types";
 import { updateColor } from "./updater";
@@ -31,6 +31,13 @@ interface ThemesStore {
     updateThemes: () => Promise<void>;
     _hasHydrated: boolean;
     setHasHydrated: (state: boolean) => void;
+}
+
+// Themes added from pasted JSON have no source URL, so they get an id with this prefix instead
+const LOCAL_THEME_PREFIX = "local:";
+
+export function isLocalTheme(id: string) {
+    return id.startsWith(LOCAL_THEME_PREFIX);
 }
 
 /**
@@ -192,7 +199,7 @@ export const useThemes = create<ThemesStore>()(
                 const currentTheme = getCurrentTheme();
                 const { themes } = get();
                 await Promise.allSettled(
-                    Object.keys(themes).map(id => get().fetchTheme(id, currentTheme?.id === id))
+                    Object.keys(themes).filter(id => !isLocalTheme(id)).map(id => get().fetchTheme(id, currentTheme?.id === id))
                 );
             },
             setHasHydrated: (state: boolean) => set({ _hasHydrated: state }),
@@ -243,6 +250,51 @@ export async function fetchTheme(url: string, selected = false) {
 export async function installTheme(url: string) {
     FluxDispatcher.dispatch({ type: "RAIN_SETTING_UPDATED" });
     return useThemes.getState().installTheme(url);
+}
+
+/**
+ * Installs a theme from its JSON text. Pasting a theme with the same name and authors replaces the previous one.
+ */
+export async function installThemeFromJson(text: string) {
+    let themeJSON: any;
+
+    try {
+        themeJSON = JSON.parse(text);
+    } catch {
+        throw new Error("This is not valid JSON");
+    }
+
+    if (!validateTheme(themeJSON)) throw new Error("This JSON is not a supported theme");
+
+    const display = themeJSON.spec === 3 ? themeJSON.display : themeJSON;
+    if (typeof display?.name !== "string" || !display.name.trim()) throw new Error("The theme has no name");
+
+    const { name, authors } = display;
+    if (authors != null && !(Array.isArray(authors) && authors.every(a => typeof a?.name === "string"))) {
+        throw new Error("The theme has an invalid authors list");
+    }
+
+    let data: ThemeManifest;
+    try {
+        data = processData(themeJSON);
+        // Surface broken colors now rather than when the theme gets applied
+        parseColorManifest(data);
+    } catch {
+        throw new Error("The theme has invalid colors");
+    }
+
+    const id = LOCAL_THEME_PREFIX + JSON.stringify([name, ...(authors ?? []).map((a: { name: string }) => a.name)]);
+    const { themes, setTheme, selectTheme } = useThemes.getState();
+    const selected = themes[id]?.selected ?? false;
+
+    FluxDispatcher.dispatch({ type: "RAIN_SETTING_UPDATED" });
+    setTheme(id, { id, selected, data });
+    if (selected) await selectTheme(id);
+}
+
+export async function installThemeFromInput(input: string) {
+    const text = input.trim();
+    return text.startsWith("{") ? installThemeFromJson(text) : installTheme(text);
 }
 
 export async function selectTheme(theme: ThemeInfo | null, write = true) {

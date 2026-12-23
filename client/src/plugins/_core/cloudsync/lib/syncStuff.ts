@@ -4,7 +4,7 @@ import { showToast } from "@api/ui/toasts";
 import { logger } from "@lib/utils/logger";
 import { isPluginEnabled,pluginInstances, startPlugin, stopPlugin } from "@plugins";
 import { saveFont,useFonts } from "@plugins/_core/painter/fonts";
-import { installTheme, selectTheme,useThemes } from "@plugins/_core/painter/themes";
+import { installTheme, isLocalTheme, selectTheme, useThemes } from "@plugins/_core/painter/themes";
 
 import type { UserData } from "../types";
 
@@ -69,6 +69,8 @@ export async function grabEverything(): Promise<UserData & { coreSettings?: any 
 
     const themeStore = useThemes.getState();
     for (const [id, item] of Object.entries(themeStore.themes)) {
+        // Only the URL gets synced, which local themes don't have
+        if (isLocalTheme(id)) continue;
         sync.themes[themeUrl(id)] = {
             enabled: item.selected,
         };

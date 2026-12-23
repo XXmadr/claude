@@ -1,6 +1,7 @@
 import { findAssetId } from "@api/assets";
 import { useSettings } from "@api/settings";
 import { Strings } from "@i18n";
+import isValidHttpUrl from "@lib/utils/isValidHttpUrl";
 import { NavigationNative } from "@metro/common";
 import {
     ActionSheet,
@@ -12,7 +13,7 @@ import {
     TableSwitchRow,
 } from "@metro/common/components";
 import initPlus from "@plugins/_core/painter/plus/stuff/loader";
-import { getCurrentTheme, installTheme, ThemeInfo,useThemes } from "@plugins/_core/painter/themes";
+import { getCurrentTheme, installThemeFromInput, ThemeInfo,useThemes } from "@plugins/_core/painter/themes";
 import { useColorsPref } from "@plugins/_core/painter/themes/preferences";
 import { Author } from "@plugins/_core/painter/themes/types";
 import { updateColor } from "@plugins/_core/painter/themes/updater";
@@ -50,8 +51,10 @@ export default function Themes() {
                 }
             }}
             installAction={{
-                label: Strings.INSTALL_FROM_URL,
-                fetchFn: installTheme,
+                label: Strings.INSTALL_FROM_URL_OR_JSON,
+                prompt: Strings.THEME_SOURCE_PROMPT,
+                validateInput: input => input.trim().startsWith("{") || isValidHttpUrl(input),
+                fetchFn: installThemeFromInput,
             }}
             items={themesList}
             safeModeHint={{

@@ -34,6 +34,9 @@ interface AddonPageProps<T extends object, I = any> {
     };
     installAction?: {
         label?: string;
+        prompt?: string;
+        // Defaults to only accepting http(s) URLs
+        validateInput?: (input: string) => boolean;
         // Ignored when onPress is defined!
         fetchFn?: (url: string) => Promise<void>;
         onPress?: () => void;
@@ -51,7 +54,8 @@ interface AddonPageProps<T extends object, I = any> {
     ListFooterComponent?: ComponentType<any>;
 }
 
-function InputAlert(props: { label: string, fetchFn: (url: string) => Promise<void>; }) {
+function InputAlert(props: { label: string, prompt?: string, validateInput?: (input: string) => boolean, fetchFn: (url: string) => Promise<void>; }) {
+    const validateInput = props.validateInput ?? isValidHttpUrl;
     const [value, setValue] = React.useState("");
     const [error, setError] = React.useState("");
     const [isFetching, setIsFetching] = React.useState(false);
@@ -67,7 +71,7 @@ function InputAlert(props: { label: string, fetchFn: (url: string) => Promise<vo
 
     return <AlertModal
         title={props.label}
-        content={Strings.SOURCE_URL_PROMPT}
+        content={props.prompt ?? Strings.SOURCE_URL_PROMPT}
         extraContent={
             <Stack style={{ marginTop: -12 }}>
                 <TextInput
@@ -105,7 +109,7 @@ function InputAlert(props: { label: string, fetchFn: (url: string) => Promise<vo
                     loading={isFetching}
                     text={Strings.INSTALL}
                     variant="primary"
-                    disabled={!value || !isValidHttpUrl(value)}
+                    disabled={!value || !validateInput(value)}
                     onPress={onConfirmWrapper}
                 />
                 <AlertActionButton
@@ -177,9 +181,9 @@ export default function AddonPage<T extends object>({ CardComponent, ...props }:
 
     const onInstallPress = useCallback(() => {
         if (!props.installAction) return () => { };
-        const { label, onPress, fetchFn } = props.installAction;
+        const { label, prompt, validateInput, onPress, fetchFn } = props.installAction;
         if (fetchFn) {
-            openAlert("AddonInputAlert", <InputAlert label={label ?? Strings.INSTALL} fetchFn={fetchFn} />);
+            openAlert("AddonInputAlert", <InputAlert label={label ?? Strings.INSTALL} prompt={prompt} validateInput={validateInput} fetchFn={fetchFn} />);
         } else {
             onPress?.();
         }

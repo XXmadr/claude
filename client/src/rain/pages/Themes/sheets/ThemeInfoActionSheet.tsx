@@ -9,7 +9,7 @@ import { findByNameLazy, findByProps } from "@metro";
 import { clipboard, FluxUtils } from "@metro/common";
 import { ActionSheet, Avatar, Card, IconButton, Text } from "@metro/common/components";
 import { UserStore } from "@metro/common/stores";
-import { fetchTheme, removeTheme, selectTheme, ThemeInfo } from "@plugins/_core/painter/themes";
+import { fetchTheme, isLocalTheme, removeTheme, selectTheme, ThemeInfo } from "@plugins/_core/painter/themes";
 import { ColorManifest, RainColorManifest, ThemeManifest } from "@plugins/_core/painter/themes/types";
 import React, { ComponentProps, useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -112,9 +112,11 @@ export default function ThemeInfoActionSheet({
         return () => clearInterval(interval);
     }, [theme]);
 
-    const copyThemeUrl = () => {
-    // Copy theme ID as URL
-        clipboard.setString(themeState.id);
+    const isLocal = isLocalTheme(themeState.id);
+
+    const copyThemeSource = () => {
+        // The theme ID is its URL, local themes have none so copy their JSON
+        clipboard.setString(isLocal ? JSON.stringify(themeState.data, null, 2) : themeState.id);
         if (typeof showToast?.showCopyToClipboard === "function") {
             showToast.showCopyToClipboard();
         } else {
@@ -189,18 +191,18 @@ export default function ThemeInfoActionSheet({
                         paddingHorizontal: 8,
                     }}
                 >
-                    <ThemeInfoIconButton
+                    {!isLocal && <ThemeInfoIconButton
                         label={Strings.REFETCH}
                         variant="secondary"
                         icon={findAssetId("RetryIcon")}
                         onPress={refetchTheme}
                         disabled={loading}
-                    />
+                    />}
                     <ThemeInfoIconButton
-                        label={Strings.COPY_URL}
+                        label={isLocal ? Strings.COPY_JSON : Strings.COPY_URL}
                         variant="secondary"
                         icon={findAssetId("LinkIcon")}
-                        onPress={copyThemeUrl}
+                        onPress={copyThemeSource}
                     />
                     <ThemeInfoIconButton
                         label={Strings.UNINSTALL}
