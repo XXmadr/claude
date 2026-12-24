@@ -13,7 +13,7 @@ import {
     TableSwitchRow,
 } from "@metro/common/components";
 import initPlus from "@plugins/_core/painter/plus/stuff/loader";
-import { getCurrentTheme, installThemeFromInput, installThemeFromJson, ThemeInfo,useThemes } from "@plugins/_core/painter/themes";
+import { getCurrentTheme, installThemeFromInput, installThemeFromJson, resolveTheme, ThemeInfo, useThemes } from "@plugins/_core/painter/themes";
 import { useColorsPref } from "@plugins/_core/painter/themes/preferences";
 import { Author } from "@plugins/_core/painter/themes/types";
 import { updateColor } from "@plugins/_core/painter/themes/updater";
@@ -79,7 +79,7 @@ export default function Themes() {
 
                                     const currentTheme = getCurrentTheme();
                                     if (currentTheme?.data) {
-                                        updateColor(currentTheme.data, { update: true }, { noCustomIcons: false });
+                                        updateColor(resolveTheme(currentTheme), { update: true }, { noCustomIcons: false });
                                     }
                                 }}
                             >
@@ -110,7 +110,7 @@ export default function Themes() {
 
                                         const currentTheme = getCurrentTheme();
                                         if (currentTheme?.data) {
-                                            updateColor(currentTheme.data, { update: true }, { noCustomIcons: false });
+                                            updateColor(resolveTheme(currentTheme), { update: true }, { noCustomIcons: false });
                                         }
                                     }}
                                 />

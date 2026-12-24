@@ -1,3 +1,5 @@
+import type { EffectDefinition, RainEffectOptions } from "./effects/options";
+
 interface SemanticReference {
     type: "color" | "raw";
     value: string;
@@ -20,11 +22,7 @@ export interface RainColorManifest extends RainManifest {
     }
 }
 
-export interface ThemeManifest {
-    spec: 2;
-    name: string;
-    description?: string;
-    authors?: Author[];
+interface ThemeStyle {
     semanticColors?: Record<string, (string | false)[]>;
     rawColors?: Record<string, string>;
     background?: {
@@ -32,6 +30,20 @@ export interface ThemeManifest {
         blur?: number;
         alpha?: number;
     };
+    effect?: EffectDefinition;
+}
+
+/** Overrides parts of the theme it belongs to */
+export interface ThemeVariant extends ThemeStyle {
+    name: string;
+}
+
+export interface ThemeManifest extends ThemeStyle {
+    spec: 2;
+    name: string;
+    description?: string;
+    authors?: Author[];
+    variants?: ThemeVariant[];
 }
 
 /** @internal */
@@ -44,6 +56,7 @@ export interface InternalColorDefinition {
     }>;
     raw: Record<string, string>;
     background?: BackgroundDefinition;
+    effect?: RainEffectOptions | null;
     display?: {
         name: string;
         description?: string;

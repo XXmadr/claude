@@ -3,6 +3,7 @@ import chroma from "chroma-js";
 import { omit } from "es-toolkit";
 import { Platform, processColor } from "react-native";
 
+import { normalizeEffect } from "./effects/options";
 import { colorsPref } from "./preferences";
 import { ColorManifest, InternalColorDefinition, RainColorManifest } from "./types";
 
@@ -97,7 +98,8 @@ export function parseColorManifest(manifest: ColorManifest): InternalColorDefini
             reference: resolveType(),
             semantic: semanticDefinitions,
             raw: manifest.rawColors ?? {},
-            background
+            background,
+            effect: normalizeEffect(manifest.effect)
         };
     }
 

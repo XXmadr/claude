@@ -1,10 +1,13 @@
 import { useSettings } from "@api/settings";
 import { showSheet } from "@api/ui/sheets";
-import { FluxDispatcher, navigation } from "@metro/common";
-import { ThemeInfo,useThemes } from "@plugins/_core/painter/themes";
+import { Strings } from "@i18n";
+import { FluxDispatcher, navigation, NavigationNative } from "@metro/common";
+import { isThemeConfigurable, ThemeInfo, useThemes } from "@plugins/_core/painter/themes";
 import { ColorManifest, RainColorManifest, ThemeManifest } from "@plugins/_core/painter/themes/types";
 import AddonCard, { CardWrapper, CompactCardWrapper } from "@rain/pages/Addon/AddonCard";
 import * as React from "react";
+
+import ThemeConfigPage from "./ThemeConfigPage";
 
 function selectAndApply(value: boolean, theme: ThemeInfo) {
     try {
@@ -23,7 +26,7 @@ export default function ThemeCard({ item: theme, compact }: CardWrapper<ThemeInf
     );
 
     const safeModeEnabled = useSettings(state => state.safeMode);
-    const { fetchTheme, removeTheme } = useThemes.getState();
+    const pageNavigation = NavigationNative.useNavigation();
     const [removed, setRemoved] = React.useState(false);
 
     if (removed) return null;
@@ -52,6 +55,13 @@ export default function ThemeCard({ item: theme, compact }: CardWrapper<ThemeInf
             }}
             overflowTitle={name}
             actions={[
+                ...isThemeConfigurable(theme) ? [{
+                    icon: "SettingsIcon",
+                    onPress: () => pageNavigation.push("RAIN_CUSTOM_PAGE", {
+                        title: name ?? Strings.THEMES,
+                        render: () => <ThemeConfigPage id={theme.id} />,
+                    }),
+                }] : [],
                 {
                     icon: "CircleInformationIcon-primary",
                     onPress: () => {

@@ -1,6 +1,7 @@
 import { findByPropsLazy, findByStoreNameLazy } from "@metro";
 
 import initPlus from "../plus/stuff/loader";
+import { useActiveEffect } from "./effects/options";
 import { parseColorManifest } from "./parser";
 import { useColorsPref } from "./preferences";
 import { ColorManifest, InternalColorDefinition } from "./types";
@@ -38,6 +39,8 @@ export function updateColor(colorManifest: ColorManifest | null, { update = true
             ? ThemeStore.theme
             : _colorRef.lastSetDiscordTheme
     });
+
+    useActiveEffect.setState({ effect: internalDef?.effect ?? null });
 
     if (useColorsPref.getState().iconsEnabled && noCustomIcons !== true) {
         initPlus();

@@ -9,9 +9,11 @@ import { create } from "zustand";
 import { createJSONStorage,persist } from "zustand/middleware";
 
 import initColors from "./colors";
+import { isThemeConfigurable, resolveTheme, ThemeConfig, useThemeConfigs, waitForThemeConfigsHydration } from "./config";
+import { normalizeEffect, useActiveEffect } from "./effects/options";
 import { applyAndroidAlphaKeys, normalizeToHex, parseColorManifest } from "./parser";
 import { waitForColorsPrefHydration } from "./preferences";
-import { ThemeManifest } from "./types";
+import { ThemeManifest, ThemeVariant } from "./types";
 import { updateColor } from "./updater";
 
 export interface ThemeInfo {
@@ -45,13 +47,14 @@ export function isLocalTheme(id: string) {
  */
 export async function writeThemeToNative(theme: ThemeInfo | {}) {
     if (typeof theme !== "object") throw new Error("Theme must be an object");
+    if ("data" in theme) theme = { ...theme, data: resolveTheme(theme) };
 
     const themePath = getThemeFilePath() || "theme.json";
     await writeFile(themePath, JSON.stringify(theme));
 }
 
-// Process data for some compatiblity with native side
-function processData(data: ThemeManifest) {
+// Process colors for some compatiblity with native side
+function processColors(data: ThemeManifest | ThemeVariant) {
     if (data.semanticColors) {
         const { semanticColors } = data;
 
@@ -71,6 +74,17 @@ function processData(data: ThemeManifest) {
         }
 
         if (Platform.OS === "android") applyAndroidAlphaKeys(rawColors);
+    }
+}
+
+function processData(data: ThemeManifest) {
+    processColors(data);
+
+    if (data.variants != null) {
+        if (!Array.isArray(data.variants) || data.variants.some(v => typeof v?.name !== "string" || !v.name)) {
+            throw new Error("The theme has an invalid variants list");
+        }
+        data.variants.forEach(processColors);
     }
 
     if ((data.spec as any) == null) {
@@ -116,6 +130,7 @@ export const useThemes = create<ThemesStore>()(
                     delete newThemes[id];
                     return { themes: newThemes };
                 });
+                useThemeConfigs.getState().removeConfig(id);
 
                 return theme?.selected ?? false;
             },
@@ -138,7 +153,7 @@ export const useThemes = create<ThemesStore>()(
                     updateColor(null, { update: true }, { noCustomIcons: false });
                     return await writeThemeToNative({});
                 } else if (theme) {
-                    updateColor(theme.data, { update: true }, { noCustomIcons: false });
+                    updateColor(resolveTheme(theme), { update: true }, { noCustomIcons: false });
                     return await writeThemeToNative(theme);
                 }
             },
@@ -163,7 +178,7 @@ export const useThemes = create<ThemesStore>()(
 
                 if (selected) {
                     writeThemeToNative(themeInfo);
-                    updateColor(themeInfo.data, { update: true }, { noCustomIcons: false });
+                    updateColor(resolveTheme(themeInfo), { update: true }, { noCustomIcons: false });
                 }
             },
             hotFetchTheme: async (url: string, selected = false) => {
@@ -187,7 +202,7 @@ export const useThemes = create<ThemesStore>()(
 
                 if (selected) {
                     writeThemeToNative(themeInfo);
-                    updateColor(themeInfo.data, { update: true }, { noCustomIcons: true });
+                    updateColor(resolveTheme(themeInfo), { update: true }, { noCustomIcons: true });
                 }
             },
             installTheme: async (url: string) => {
@@ -279,7 +294,9 @@ export async function installThemeFromJson(text: string) {
     try {
         data = processData(themeJSON);
         // Surface broken colors now rather than when the theme gets applied
-        parseColorManifest(data);
+        for (const variant of [undefined, ...data.variants ?? []]) {
+            parseColorManifest(resolveTheme({ id: "", selected: false, data }, { variant: variant?.name }));
+        }
     } catch {
         throw new Error("The theme has invalid colors");
     }
@@ -296,6 +313,26 @@ export async function installThemeFromJson(text: string) {
 export async function installThemeFromInput(input: string) {
     const text = input.trim();
     return text.startsWith("{") ? installThemeFromJson(text) : installTheme(text);
+}
+
+/**
+ * Changes the variant or effect of a theme, and applies it if the theme is in use
+ */
+export async function configureTheme(id: string, config: ThemeConfig) {
+    const { configs, setConfig } = useThemeConfigs.getState();
+    const variantChanged = configs[id]?.variant !== config.variant;
+    setConfig(id, config);
+
+    const theme = useThemes.getState().themes[id];
+    if (!theme?.selected) return;
+
+    const data = resolveTheme(theme);
+    if (variantChanged) {
+        updateColor(data, { update: true }, { noCustomIcons: true });
+        await writeThemeToNative(theme);
+    } else {
+        useActiveEffect.setState({ effect: normalizeEffect(data.effect) });
+    }
 }
 
 export async function selectTheme(theme: ThemeInfo | null, write = true) {
@@ -361,13 +398,14 @@ export async function initThemes() {
 
         await waitForColorsPrefHydration();
         await waitForThemesHydration();
+        await waitForThemeConfigsHydration();
         await getCurrentTheme();
 
         const currentTheme = getCurrentTheme();
-        initColors(currentTheme?.data ?? null);
+        initColors(currentTheme && resolveTheme(currentTheme));
 
         if (currentTheme) {
-            updateColor(currentTheme.data, { update: true }, { noCustomIcons: false });
+            updateColor(resolveTheme(currentTheme), { update: true }, { noCustomIcons: false });
         }
 
         updateThemes().catch(e => console.error("Failed to update themes", e));
@@ -377,4 +415,4 @@ export async function initThemes() {
     }
 }
 
-export { getStoredTheme };
+export { getStoredTheme, isThemeConfigurable, resolveTheme };
