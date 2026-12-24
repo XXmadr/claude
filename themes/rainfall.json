@@ -633,10 +633,10 @@
       },
       "effect": {
         "color": "#c9c6dc",
-        "amount": 100,
-        "speed": 135,
-        "length": 34,
-        "slant": 18
+        "amount": 120,
+        "speed": 115,
+        "length": 46,
+        "slant": 12
       }
     },
     {
@@ -933,9 +933,9 @@
       },
       "effect": {
         "color": "#ff5fd2",
-        "amount": 70,
-        "length": 40,
-        "opacity": 45
+        "amount": 80,
+        "length": 46,
+        "opacity": 55
       }
     },
     {
@@ -1232,8 +1232,8 @@
       },
       "effect": {
         "color": "#b0eac1",
-        "amount": 40,
-        "speed": 75,
+        "amount": 55,
+        "speed": 80,
         "slant": 3
       }
     },
@@ -1415,7 +1415,7 @@
       },
       "effect": {
         "color": "#7cc4e8",
-        "opacity": 28
+        "opacity": 38
       }
     },
     {
@@ -1712,8 +1712,8 @@
       },
       "effect": {
         "color": "#d8efff",
-        "amount": 45,
-        "opacity": 30
+        "amount": 65,
+        "opacity": 40
       },
       "background": {
         "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/glass.jpg",

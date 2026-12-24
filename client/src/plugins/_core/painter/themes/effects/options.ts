@@ -23,12 +23,12 @@ export interface RainEffectOptions {
 export type EffectDefinition = Partial<Record<keyof RainEffectOptions, unknown>>;
 
 export const RAIN_LIMITS = {
-    amount: { min: 5, max: 150, default: 60 },
+    amount: { min: 5, max: 150, default: 80 },
     speed: { min: 10, max: 200, default: 100 },
-    length: { min: 4, max: 80, default: 26 },
+    length: { min: 4, max: 80, default: 38 },
     thickness: { min: 1, max: 5, default: 1 },
-    slant: { min: -30, max: 30, default: 8 },
-    opacity: { min: 5, max: 100, default: 35 },
+    slant: { min: -30, max: 30, default: 5 },
+    opacity: { min: 5, max: 100, default: 45 },
 };
 
 export type RainNumberOption = keyof typeof RAIN_LIMITS;
