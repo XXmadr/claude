@@ -337,7 +337,7 @@
   "effect": {
     "type": "rain",
     "color": "#a5d8f0",
-    "droplets": 35
+    "droplets": 45
   },
   "variants": [
     {
@@ -634,10 +634,10 @@
       },
       "effect": {
         "color": "#c9c6dc",
-        "amount": 120,
-        "speed": 115,
-        "length": 46,
-        "slant": 10,
+        "amount": 80,
+        "speed": 125,
+        "length": 60,
+        "slant": -26,
         "wind": 85
       }
     },
@@ -935,9 +935,10 @@
       },
       "effect": {
         "color": "#ff5fd2",
-        "amount": 80,
-        "length": 46,
-        "opacity": 55
+        "amount": 40,
+        "length": 60,
+        "opacity": 55,
+        "droplets": 45
       }
     },
     {
@@ -1234,10 +1235,11 @@
       },
       "effect": {
         "color": "#b0eac1",
-        "amount": 55,
+        "amount": 30,
         "speed": 80,
-        "slant": 3,
-        "wind": 25
+        "droplets": 35,
+        "slant": -8,
+        "wind": 35
       }
     },
     {
@@ -1418,7 +1420,8 @@
       },
       "effect": {
         "color": "#7cc4e8",
-        "opacity": 38
+        "opacity": 38,
+        "droplets": 35
       }
     },
     {
@@ -1715,9 +1718,9 @@
       },
       "effect": {
         "color": "#d8efff",
-        "amount": 40,
+        "amount": 15,
         "opacity": 35,
-        "droplets": 70
+        "droplets": 60
       },
       "background": {
         "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/glass.jpg",
@@ -2017,12 +2020,12 @@
         "PLUM_23": "#000000"
       },
       "effect": {
-        "color": "#e4f2ff",
-        "amount": 40,
+        "color": "#ffffff",
+        "amount": 15,
         "opacity": 40,
-        "droplets": 80,
-        "dropletSize": 110,
-        "wind": 55
+        "droplets": 65,
+        "slant": -24,
+        "wind": 70
       }
     }
   ],

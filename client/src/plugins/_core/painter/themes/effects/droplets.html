@@ -3,7 +3,8 @@
 <style>html, body { margin: 0; height: 100%; overflow: hidden; background: transparent } canvas { display: block; width: 100%; height: 100% }</style>
 <canvas></canvas>
 <script>
-// Water drops on glass. Options: amount (0-100), size (%), speed (%), angles (deg, one wind period), period (ms), color, image (url or null)
+// Dreamlike water drops, large and in slow motion.
+// Options: amount (0-100), size (%), glow (%), speed (%), angles (deg, one wind period), period (ms), color, image (url or null)
 const options = $$props;
 
 /* ---------- Physics, in CSS pixels and seconds ---------- */
@@ -11,9 +12,10 @@ const options = $$props;
 const FPS = 30;
 const GRAVITY = 420;
 const SCALE = options.size / 100;
+const SLOW_MOTION = 0.45;
 // Smaller drops are held in place by surface tension
-const SLIDE_RADIUS = 5.6 * SCALE;
-const MAX_RADIUS = 17 * SCALE;
+const SLIDE_RADIUS = 16 * SCALE;
+const MAX_RADIUS = 38 * SCALE;
 
 const random = (min, max) => min + Math.random() * (max - min);
 const volume = r => r * r * r;
@@ -24,7 +26,7 @@ function windAt(time) {
     const position = time % options.period / options.period * steps;
     const i = Math.floor(position);
     const angle = options.angles[i] + (options.angles[i + 1] - options.angles[i]) * (position - i);
-    return -Math.tan(angle * Math.PI / 180) * 1.6;
+    return -Math.tan(angle * Math.PI / 180) * 3;
 }
 
 class World {
@@ -35,14 +37,14 @@ class World {
         this.wind = 0;
         this.resize(width, height);
         // Start with a wet window instead of an empty one
-        for (let i = 0; i < this.target; i++) this.spawn(random(0, height));
+        for (let i = 0; i < this.target; i++) this.spawn(random(0, height), true);
     }
 
     resize(width, height) {
         this.width = width;
         this.height = height;
         // Bounded, as every sliding drop is checked against all others
-        this.target = Math.min(260, Math.round(options.amount * width * height / 300000 * 1.6));
+        this.target = Math.min(120, Math.round(options.amount * width * height / 300000 * 0.34));
     }
 
     add(x, y, r, extra) {
@@ -54,17 +56,17 @@ class World {
             lean: 0, leanSpeed: 0,
             // Uneven glass, makes each drop hold on and let go at different points
             grip: random(0.85, 1.25), gripIn: random(0, 3),
-            trailIn: random(8, 20), age: 0, into: null, ...extra,
+            // Each one wanders and shimmers differently
+            phase: random(0, 20), growTo: 0, into: null, ...extra,
         };
         this.drops.push(drop);
         return drop;
     }
 
-    spawn(y = random(-0.05, 0.95) * this.height) {
-        // Mostly small drops
-        const r = (1.7 + 6.3 * Math.pow(Math.random(), 2.2)) * SCALE;
-        // Flattened by the impact, then springs back
-        return this.add(random(0, this.width), y, r, { stretch: 0.7 });
+    /** Condenses out of nothing, unless it's already grown */
+    spawn(y = random(-0.05, 0.75) * this.height, grown = false) {
+        const r = (9 + 12 * Math.pow(Math.random(), 1.4)) * SCALE;
+        return this.add(random(0, this.width), y, grown ? r : 1, { growTo: r });
     }
 
     /** The smaller drop flows into the bigger one, which keeps the total volume and momentum */
@@ -76,14 +78,14 @@ class World {
         // Pulled towards the other drop: longer if it's above or below, wider if it's beside
         const dx = small.x - big.x, dy = small.y - big.y, distance = Math.hypot(dx, dy) || 1;
         const vertical = Math.abs(dy) / distance * 2 - 1;
-        big.stretchSpeed += vertical * 7 * Math.min(1, small.r / big.r);
+        big.stretchSpeed += vertical * 4 * Math.min(1, small.r / big.r);
         // Merging is what usually gets a resting drop to move
         big.grip = Math.min(big.grip, 0.95);
         small.into = big;
     }
 
     step(dt) {
-        const time = dt * options.speed / 100;
+        const time = dt * SLOW_MOTION * options.speed / 100;
 
         const { wind } = this;
         // Together with gravity, so a gust can get a drop to move which would otherwise hold on
@@ -91,26 +93,27 @@ class World {
         this.time += time;
 
         this.spawnDelay -= time;
-        if (this.spawnDelay <= 0 && this.drops.length < this.target * 1.3) {
+        if (this.spawnDelay <= 0 && this.drops.length < this.target) {
             this.spawn();
-            this.spawnDelay = random(0.5, 1.5) * 7 / Math.max(6, this.target);
+            this.spawnDelay = random(0.5, 1.5) * 9 / Math.max(4, this.target);
         }
 
         for (const d of this.drops) {
-            d.age += time;
-
             if (d.into) {
                 // Drains into the other drop through the neck between them
                 const target = d.into;
-                const flow = 1 - Math.exp(-7 * time);
+                const flow = 1 - Math.exp(-(d.r < 6 * SCALE ? 9 : 3) * time);
                 const moved = volume(d.r) * flow;
                 d.r = Math.cbrt(volume(d.r) - moved);
                 target.r = Math.min(MAX_RADIUS, Math.cbrt(volume(target.r) + moved));
-                d.x += (target.x - d.x) * flow * 0.8;
-                d.y += (target.y - d.y) * flow * 0.8;
+                d.x += (target.x - d.x) * Math.min(1, flow * 2);
+                d.y += (target.y - d.y) * Math.min(1, flow * 2);
                 if (d.r < 0.8) d.dead = true;
                 continue;
             }
+
+            if (d.r < d.growTo) d.r += (d.growTo * 1.05 - d.r) * 0.5 * time;
+            else d.growTo = 0;
 
             d.gripIn -= time;
             if (d.gripIn <= 0) {
@@ -123,7 +126,7 @@ class World {
             if (sliding) {
                 d.vy += (GRAVITY * Math.max(0, pull) - d.vy * 3.2) * time;
                 // Finds its way down the uneven glass
-                d.vx += ((wind + Math.sin(d.y * 0.045 + d.trailIn) * 0.22) * d.vy - d.vx) * Math.min(1, 4 * time);
+                d.vx += ((wind + Math.sin(d.y * 0.02 + d.phase) * 0.35) * d.vy - d.vx) * Math.min(1, 4 * time);
             } else {
                 const stop = Math.exp(-9 * time);
                 d.vx *= stop;
@@ -132,48 +135,44 @@ class World {
             d.x += d.vx * time;
             d.y += d.vy * time;
 
-            if (sliding && d.r > 4 * SCALE) {
-                d.trailIn -= d.vy * time;
-                if (d.trailIn <= 0) {
-                    const r = d.r * random(0.16, 0.32);
-                    d.trailIn = d.r * random(1.4, 4);
-                    d.r = Math.cbrt(volume(d.r) - volume(r));
-                    this.add(d.x + random(-0.25, 0.25) * d.r, d.y - d.r * d.stretch - r * 1.6, r, { stretch: 1.5, trailOf: d });
-                }
-            }
-
-            // Tiny drops dry up
-            if (d.r < 3 * SCALE && d.age > 6) d.r -= 0.12 * SCALE * time;
-
-            const rest = 1 + Math.min(0.75, d.vy / 150);
-            d.stretchSpeed += ((rest - d.stretch) * 170 - d.stretchSpeed * 9) * time;
-            d.stretch = Math.min(2, Math.max(0.6, d.stretch + d.stretchSpeed * time));
+            const rest = 1 + Math.min(0.55, Math.hypot(d.vx, d.vy) / 150 + (force - 1) * 0.15);
+            d.stretchSpeed += ((rest - d.stretch) * 45 - d.stretchSpeed * 3.5) * time;
+            d.stretch = Math.min(2.6, Math.max(0.6, d.stretch + d.stretchSpeed * time));
 
             // The heavy lower part gets blown to the side, and flutters while the wind is strong
-            const flutter = Math.sin(this.time * 11 + d.x * 0.05 + d.y * 0.03) * 0.3;
-            const lean = wind * (1 + flutter) * Math.min(1, d.r / (9 * SCALE)) * 1.1;
-            d.leanSpeed += ((lean - d.lean) * 90 - d.leanSpeed * 7) * time;
+            const flutter = Math.sin(this.time * 4 + d.phase) * 0.35;
+            const lean = wind * (1 + flutter) * Math.min(1, d.r / (16 * SCALE)) * 0.6;
+            d.leanSpeed += ((lean - d.lean) * 30 - d.leanSpeed * 3.5) * time;
             d.lean = Math.min(0.9, Math.max(-0.9, d.lean + d.leanSpeed * time));
 
-            if (d.r < 0.8 || d.x < -40 || d.x > this.width + 40 || d.y - d.r * 3 > this.height) d.dead = true;
+            if (d.r < 0.8 || d.x < -40 || d.x > this.width + 40 || d.y - d.r * 4 > this.height) d.dead = true;
         }
 
         // Sorted from top to bottom, only close neighbours have to be compared
         const drops = this.drops = this.drops.filter(d => !d.dead && !d.into?.dead).sort((a, b) => a.y - b.y);
-        const reach = MAX_RADIUS * 2;
+        const reach = MAX_RADIUS * 5;
         for (let i = 0; i < drops.length; i++) {
             const a = drops[i];
             for (let j = i + 1; j < drops.length && !a.into; j++) {
                 const b = drops[j];
                 if (b.y - a.y > reach) break;
                 if (b.into) continue;
-                // A drop shouldn't directly swallow the trail that it leaves
-                if (a.trailOf === b && a.age < 1.5 || b.trailOf === a && b.age < 1.5) continue;
                 const dx = (b.x - a.x) * Math.sqrt((a.stretch + b.stretch) / 2);
                 const dy = (b.y - a.y) / ((a.stretch + b.stretch) / 2);
                 // The distance at which the drawn drops grow a neck
                 const touch = (a.r + b.r) * 1.15;
-                if (dx * dx + dy * dy < touch * touch) this.merge(a, b);
+                const distance = Math.hypot(dx, dy);
+                if (distance < touch) this.merge(a, b);
+                else if (distance < touch * 2.2) {
+                    // Drops nearby are slowly drawn to each other, the lighter one moves more
+                    const total = volume(a.r) + volume(b.r);
+                    const pull = 14 * time * (2.2 - distance / touch) / distance;
+                    const shareA = volume(b.r) / total, shareB = volume(a.r) / total;
+                    a.x += (b.x - a.x) * pull * shareA;
+                    a.y += (b.y - a.y) * pull * shareA;
+                    b.x -= (b.x - a.x) * pull * shareB;
+                    b.y -= (b.y - a.y) * pull * shareB;
+                }
             }
         }
     }
@@ -185,25 +184,30 @@ class World {
 // so blobs which are close to each other grow a neck and join, just like real drops.
 const BLOB = `#version 300 es
 layout(location=0) in vec4 drop; // x, y, radius x, radius y
-layout(location=1) in float lean;
+layout(location=1) in vec2 shape; // lean, taper of the tail
 uniform vec2 size;
 out vec2 local;
+out float taper;
 void main() {
     local = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.;
+    taper = shape.y;
     vec2 offset = local * drop.zw * 1.6;
-    offset.x += offset.y * lean;
+    offset.x += offset.y * shape.x;
     vec2 p = (drop.xy + offset) / size * 2. - 1.;
     gl_Position = vec4(p.x, -p.y, 0, 1);
 }`;
 const BLOB_COLOR = `#version 300 es
 precision highp float;
 in vec2 local;
+in float taper;
 out vec4 color;
 void main() {
-    float w = max(0., 1. - dot(local, local));
+    // Narrower towards the top, which turns a stretched drop into a tear
+    vec2 p = vec2(local.x * (1. + taper * (.5 - .8 * local.y)), local.y);
+    float w = max(0., 1. - dot(p, p));
     w *= w;
     // Position inside of the drop, weighted so that it blends smoothly between joined drops
-    color = vec4((local * .5 + .5) * w, 0, w) * .5;
+    color = vec4((p * .5 + .5) * w, 0, w) * .5;
 }`;
 const SCREEN = `#version 300 es
 out vec2 uv;
@@ -219,6 +223,8 @@ uniform sampler2D image;
 uniform vec2 size;
 uniform vec2 imageSize;
 uniform vec3 tint;
+uniform float glow;
+uniform float time;
 out vec4 color;
 vec3 behind(vec2 p) {
     // Same as resizeMode="cover"
@@ -229,29 +235,42 @@ vec3 behind(vec2 p) {
 void main() {
     vec4 f = texture(field, uv);
     float w = f.a * 2.;
+    if (w <= .004) discard;
     float edge = max(fwidth(w), .015);
     float water = smoothstep(.37 - edge, .37 + edge, w);
-    if (water <= 0.) discard;
     vec2 n = (f.rg / f.a * 2. - 1.) * 1.6; // -1 to 1 from edge to edge, y down
     float d = min(1., length(n));
     vec2 p = vec2(uv.x, 1. - uv.y);
+
+    // Optional colors of a soap film, which slowly flow through the drop
+    float film = d * .55 + n.y * .22 + n.x * .12 + p.x * .5 + p.y * .8 + time * .05;
+    vec3 pearl = .5 + .5 * cos(6.2832 * (film + vec3(0., .3, .62)));
+    vec3 aura = mix(tint, mix(tint, pearl, .75), glow);
+
     // Light from above shines on the lower edge, as a drop turns the view upside down
     float light = .5 + .5 * n.y;
-    float rim = pow(d, 4.);
-    float shine = smoothstep(.2, .06, length((n - vec2(-.36, -.46)) * vec2(1., 1.25)));
+    float rim = pow(d, 3.5);
+    float shine = smoothstep(.3, .0, length((n - vec2(-.34, -.44)) * vec2(1., 1.5)));
+    float inner = smoothstep(.75, .0, length(n - vec2(.12, .4)));
     vec3 c;
     float alpha;
     if (imageSize.x > 0.) {
-        c = behind(p - n * d * .16) * mix(.75, 1.3, light);
-        c = mix(c, c * .45, rim * (1. - light));
-        alpha = .9;
+        c = behind(p - n * d * .2) * mix(.6, 1.15, light);
+        alpha = .85;
     } else {
-        c = tint * mix(.35, 1., light);
-        alpha = .1 + .3 * rim * light + .12 * light;
+        // Clear, so that it shows the plain background
+        c = tint * .5;
+        alpha = .02 + .1 * smoothstep(.2, 1., d) * light;
     }
-    c += tint * rim * light * .22 + shine * .55;
-    alpha = max(alpha, shine * .75) * water;
-    color = vec4(min(c, 1.) * alpha, alpha);
+    // Kept dark in the middle, so that text in front of it stays readable
+    vec3 shining = aura * (rim * mix(.3, .62, light) + inner * .16 * glow) + shine * .3;
+    vec3 inside = c * alpha + shining;
+    float insideAlpha = max(alpha, max(shining.r, max(shining.g, shining.b)));
+
+    // Soft light around the drop
+    float halo = pow(smoothstep(.0, .37, w), 1.6) * .3 * glow;
+    color = mix(vec4(aura * halo, halo), vec4(min(inside, 1.), min(insideAlpha, 1.)), water);
+    color.rgb = min(color.rgb, color.a);
 }`;
 
 function createRenderer(canvas) {
@@ -305,9 +324,9 @@ function createRenderer(canvas) {
     const blobArray = gl.createVertexArray(), emptyArray = gl.createVertexArray();
     gl.bindVertexArray(blobArray);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    for (const [index, length, offset] of [[0, 4, 0], [1, 1, 16]]) {
+    for (const [index, length, offset] of [[0, 4, 0], [1, 2, 16]]) {
         gl.enableVertexAttribArray(index);
-        gl.vertexAttribPointer(index, length, gl.FLOAT, false, 20, offset);
+        gl.vertexAttribPointer(index, length, gl.FLOAT, false, 24, offset);
         gl.vertexAttribDivisor(index, 1);
     }
 
@@ -324,12 +343,12 @@ function createRenderer(canvas) {
             };
             if (!float || !allocate(true)) allocate(false);
         },
-        draw({ drops, width, height }) {
-            const data = new Float32Array(drops.length * 5);
+        draw({ drops, width, height, time }) {
+            const data = new Float32Array(drops.length * 6);
             drops.forEach((d, i) => {
                 // Keeps its area while it stretches
                 const s = Math.sqrt(d.stretch);
-                data.set([d.x, d.y, d.r / s, d.r * s, d.lean], i * 5);
+                data.set([d.x, d.y, d.r / s, d.r * s, d.lean, Math.max(0, d.stretch - 1) * 0.7], i * 6);
             });
 
             gl.viewport(0, 0, canvas.width, canvas.height);
@@ -360,6 +379,8 @@ function createRenderer(canvas) {
             gl.uniform2f(uniform(water, "size"), width, height);
             gl.uniform2f(uniform(water, "imageSize"), ...imageSize);
             gl.uniform3f(uniform(water, "tint"), ...tint);
+            gl.uniform1f(uniform(water, "glow"), options.glow / 100);
+            gl.uniform1f(uniform(water, "time"), time);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         },
     };

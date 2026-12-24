@@ -168,6 +168,7 @@
     "THEME_EFFECT_COLOR": "Color",
     "THEME_EFFECT_COLOR_INVALID": "This is not a valid color",
     "THEME_EFFECT_DROPLETS": "Drops on glass",
+    "THEME_EFFECT_DROPLET_GLOW": "Rainbow glow on drops",
     "THEME_EFFECT_DROPLET_SIZE": "Drop size on glass",
     "THEME_EFFECT_HINT": "Only drawn behind the chat while Discord is open, and hidden if reduced motion is on",
     "THEME_EFFECT_LENGTH": "Length",

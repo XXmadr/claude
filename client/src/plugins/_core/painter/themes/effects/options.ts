@@ -23,21 +23,24 @@ export interface RainEffectOptions {
     droplets: number;
     /** Percentage of the normal size */
     dropletSize: number;
+    /** Strength of the light and pearly colors of the drops, as a percentage */
+    dropletGlow: number;
 }
 
 /** What themes and user settings may provide, everything is optional and unchecked */
 export type EffectDefinition = Partial<Record<keyof RainEffectOptions, unknown>>;
 
 export const RAIN_LIMITS = {
-    amount: { min: 0, max: 150, default: 80 },
+    amount: { min: 0, max: 150, default: 35 },
     speed: { min: 10, max: 200, default: 100 },
-    length: { min: 4, max: 80, default: 38 },
+    length: { min: 4, max: 80, default: 48 },
     thickness: { min: 1, max: 5, default: 1 },
-    slant: { min: -30, max: 30, default: 5 },
+    slant: { min: -30, max: 30, default: -20 },
     opacity: { min: 5, max: 100, default: 45 },
-    wind: { min: 0, max: 100, default: 45 },
+    wind: { min: 0, max: 100, default: 60 },
     droplets: { min: 0, max: 100, default: 0 },
     dropletSize: { min: 50, max: 200, default: 100 },
+    dropletGlow: { min: 0, max: 100, default: 0 },
 };
 
 export type RainNumberOption = keyof typeof RAIN_LIMITS;
@@ -72,6 +75,7 @@ export function normalizeEffect(definition: EffectDefinition | null | undefined)
         wind: number("wind"),
         droplets: number("droplets"),
         dropletSize: number("dropletSize"),
+        dropletGlow: number("dropletGlow"),
     };
 }
 

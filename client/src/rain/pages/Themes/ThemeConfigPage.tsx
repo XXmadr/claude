@@ -23,6 +23,7 @@ const SLIDERS: { key: RainNumberOption; label: keyof typeof Strings; suffix: str
     { key: "wind", label: "THEME_EFFECT_WIND", suffix: "%" },
     { key: "droplets", label: "THEME_EFFECT_DROPLETS", suffix: "%" },
     { key: "dropletSize", label: "THEME_EFFECT_DROPLET_SIZE", suffix: "%" },
+    { key: "dropletGlow", label: "THEME_EFFECT_DROPLET_GLOW", suffix: "%" },
 ];
 
 /** Dragging a slider changes the config many times per second, so only apply it after a short pause */

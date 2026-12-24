@@ -9,7 +9,7 @@ import { getWindAngles, WIND_PERIOD } from "./wind";
 
 const AccessibilityStore = findByStoreNameLazy("AccessibilityStore");
 
-const BASE_SPEED = 520; // dp per second
+const BASE_SPEED = 230; // dp per second
 const MAX_DROPS = 200;
 
 // Further layers are slower, smaller and fainter. The closest one has a few large drops which are out of focus.

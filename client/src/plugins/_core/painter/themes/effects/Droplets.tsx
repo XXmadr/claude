@@ -20,12 +20,13 @@ interface DropletsProps {
 export default memo(function Droplets({ options, angles, image, width, height }: DropletsProps) {
     const [WebView] = useState(() => findByProps("WebView")?.WebView);
     const [crashed, setCrashed] = useState(false);
-    const { droplets, dropletSize, speed, color } = options;
+    const { droplets, dropletSize, dropletGlow, speed, color } = options;
 
     const html = useMemo(() => {
         const props = JSON.stringify({
             amount: droplets,
             size: dropletSize,
+            glow: dropletGlow,
             speed,
             angles,
             period: WIND_PERIOD,
@@ -34,7 +35,7 @@ export default memo(function Droplets({ options, angles, image, width, height }:
         });
         // The theme controls these values, so they must not be able to end the script
         return dropletsHtml.replace("$$props", () => props.replace(/</g, "\\u003c"));
-    }, [droplets, dropletSize, speed, angles, color, image]);
+    }, [droplets, dropletSize, dropletGlow, speed, angles, color, image]);
 
     if (!WebView || crashed) return null;
 
