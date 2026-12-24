@@ -3,7 +3,7 @@ import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
 import { findByFilePathLazy, findByProps } from "@metro";
 import { NavigationNative } from "@metro/common";
-import { createContext, useContext } from "react";
+import { createContext, ReactNode, useContext } from "react";
 import { StyleSheet, View } from "react-native";
 
 import Glass from "../effects/Glass";
@@ -14,6 +14,7 @@ import { Backdrop } from "./background";
 const TabsPanel = findByFilePathLazy("modules/main_tabs_v2/native/panels/MainTabsNavigatorPanel.tsx", true);
 const MainChannels = findByFilePathLazy("components_native/MainChannels.tsx", true);
 const ListPanel = findByFilePathLazy("modules/channel_list_v2/native/components/ChannelListPanelBackdrop.tsx");
+const MessagesTab = findByFilePathLazy("modules/main_tabs_v2/native/tabs/messages/Messages.tsx", true);
 const GuildHeader = findByFilePathLazy("modules/channel_list_v2/native/RedesignGuildHeader.tsx", true);
 const FloatingShade = findByFilePathLazy("modules/main_tabs_v2/native/you_bar/YouBarFloatingShade.tsx", true);
 const ChannelDetails = findByFilePathLazy("modules/main_tabs_v2/native/sidebar/details/ChannelDetails.tsx", true);
@@ -105,15 +106,50 @@ function patchMainChannels() {
     </>);
 }
 
+/** Messages are often drawn before the theme is ready, and rarely again after that, so this has to notice it by itself */
+function PanelTint({ color, children }: { color: string; children: ReactNode; }) {
+    const effect = useActiveEffect(state => state.effect);
+    return effect ? <PanelGlass color={color} /> : children;
+}
+
+function replacePanelTint(panel: any) {
+    const children = panel?.props?.children;
+    if (!Array.isArray(children)) return;
+
+    // Not found if this was already done, as the replacement has no style
+    const tint = children.findIndex(getBackground);
+    if (tint === -1) return;
+    children[tint] = <PanelTint color={getBackground(children[tint])}>{children[tint]}</PanelTint>;
+}
+
 /** The panel that has either the channels or the direct messages */
 function patchListPanel() {
-    return after("default", ListPanel, (_, ret) => {
-        const children = ret?.props?.children;
-        if (!hasEffect() || !Array.isArray(children)) return;
+    return after("default", ListPanel, (_, ret) => replacePanelTint(ret));
+}
 
-        const tint = children.findIndex(getBackground);
-        if (tint === -1) return;
-        children[tint] = <PanelGlass color={getBackground(children[tint])} />;
+type Panel = (props: any) => any;
+const messagesPanels = new WeakMap<Panel, Panel>();
+
+/** Always the same component for the same panel, as a new one would remount the messages */
+function getMessagesPanel(render: Panel) {
+    let panel = messagesPanels.get(render);
+    if (!panel) {
+        panel = props => {
+            const ret = render(props);
+            replacePanelTint(ret);
+            return ret;
+        };
+        messagesPanels.set(render, panel);
+    }
+    return panel;
+}
+
+/** Messages can hold on to the panel from before it was patched */
+function patchMessages() {
+    return after("type", MessagesTab, (_, ret) => {
+        const panel = findInReactTree(ret, x => typeof x?.type === "function"
+            && x.props && "style" in x.props && x.props.children?.props?.backgroundColor);
+        if (panel) panel.type = getMessagesPanel(panel.type);
     });
 }
 
@@ -182,6 +218,7 @@ export default function patchPanels() {
         patchGuildHeader,
         patchFloatingShade,
         patchChannelDetails,
+        patchMessages,
     ].map(patch => {
         try {
             return patch();
