@@ -28,11 +28,19 @@ function create(fn: Function) {
             let cancel = false;
             let unpatch = () => cancel = true;
 
+            let isDelayed = false;
             delayCallback(target => {
                 if (cancel) return;
                 args[1] = target;
-                unpatch = fn.apply(this, args);
+                try {
+                    unpatch = fn.apply(this, args);
+                } catch (e) {
+                    // This runs while the module is being loaded, where an error would break the module for good
+                    if (!isDelayed) throw e;
+                    console.error(`Failed to patch ${String(args[0])}`, e);
+                }
             });
+            isDelayed = true;
 
             return () => unpatch();
         }

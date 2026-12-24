@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
 /** Increased whenever the glass panels change, to tell which version is running */
-export const GLASS_BUILD = 4;
+export const GLASS_BUILD = 5;
 
 const statuses = new Map<string, string>();
 

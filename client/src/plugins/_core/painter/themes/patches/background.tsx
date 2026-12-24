@@ -1,4 +1,3 @@
-import { after } from "@api/patcher";
 import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
 import { findByFilePathLazy } from "@metro";
@@ -10,6 +9,7 @@ import { Image, ImageBackground, StyleSheet, View } from "react-native";
 
 import { useActiveEffect } from "../effects/options";
 import RainEffect from "../effects/RainEffect";
+import { safeAfter } from "./safeAfter";
 
 const Messages = findByFilePathLazy("modules/messages/native/Messages.tsx", true);
 
@@ -73,7 +73,7 @@ function EffectBackground({ color, children }: { color: string; children: React.
 export default function patchChatBackground() {
     try {
         const patches = [
-            after("render", Messages, (_, ret) => {
+            safeAfter("render", Messages, (_, ret) => {
                 if (!_colorRef.current || !_colorRef.current.background?.url && !_colorRef.current.effect) return;
                 const messagesComponent = findInReactTree(
                     ret,

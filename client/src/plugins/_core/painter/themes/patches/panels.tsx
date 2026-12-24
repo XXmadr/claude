@@ -1,4 +1,3 @@
-import { after } from "@api/patcher";
 import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
 import { findByFilePathLazy, findByProps } from "@metro";
@@ -11,6 +10,7 @@ import { useActiveEffect } from "../effects/options";
 import { describeChildren, reportStatus } from "../status";
 import { _colorRef } from "../updater";
 import { Backdrop } from "./background";
+import { afterComponent, safeAfter } from "./safeAfter";
 
 const TabsPanel = findByFilePathLazy("modules/main_tabs_v2/native/panels/MainTabsNavigatorPanel.tsx", true);
 const MainChannels = findByFilePathLazy("components_native/MainChannels.tsx", true);
@@ -87,7 +87,7 @@ export function GlassBackground({ active }: { active: boolean; }) {
 }
 
 function patchTabsPanel() {
-    return after("type", TabsPanel, (_, ret) => {
+    return safeAfter("type", TabsPanel, (_, ret) => {
         const tabs = findInReactTree(ret, x => x?.props?.style
             && "accessibilityElementsHidden" in x.props
             && "importantForAccessibility" in x.props);
@@ -101,7 +101,7 @@ function patchTabsPanel() {
 }
 
 function patchMainChannels() {
-    return after("type", MainChannels, (_, ret) => <>
+    return safeAfter("type", MainChannels, (_, ret) => <>
         <TabsBackdrop />
         {ret}
     </>);
@@ -127,7 +127,7 @@ function replacePanelTint(panel: any, name: string) {
 
 /** The panel that has either the channels or the direct messages */
 function patchListPanel() {
-    return after("default", ListPanel, (_, ret) => {
+    return afterComponent("default", ListPanel, (_, ret) => {
         reportStatus("Shared panel", "drawn");
         replacePanelTint(ret, "Shared panel");
     });
@@ -163,7 +163,7 @@ function replaceMessagesBackground(container: any) {
 }
 
 function patchMessages() {
-    return after("type", MessagesTab, (_, ret) => {
+    return safeAfter("type", MessagesTab, (_, ret) => {
         // The child tells icons which color is behind them, so it always has one
         const panel = findInReactTree(ret, x => x?.props && "style" in x.props && x.props.children?.props?.backgroundColor);
         if (!panel) return reportStatus("Messages", `panel not found: ${describeChildren(ret)}`);
@@ -196,7 +196,7 @@ function GlassGuildHeader({ render, headerProps }: { render: (props: any) => any
 }
 
 function patchGuildHeader() {
-    return after("type", GuildHeader, (_, ret) => {
+    return safeAfter("type", GuildHeader, (_, ret) => {
         const children = ret?.props?.children;
         if (!hasEffect() || !Array.isArray(children)) return;
 
@@ -208,7 +208,7 @@ function patchGuildHeader() {
 }
 
 function patchFloatingShade() {
-    return after("type", FloatingShade, (_, ret) => {
+    return safeAfter("type", FloatingShade, (_, ret) => {
         const children = ret?.props?.children;
         if (!hasEffect() || !Array.isArray(children)) return;
 
@@ -221,7 +221,7 @@ function patchFloatingShade() {
 
 /** The channel's details and members. This slides over the chat, so it needs a background of its own. */
 function patchChannelDetails() {
-    return after("type", ChannelDetails, ([props], ret) => {
+    return safeAfter("type", ChannelDetails, ([props], ret) => {
         if (!hasEffect()) return;
 
         const container = findInReactTree(ret, x => x?.props && "accessibilityViewIsModal" in x.props && getBackground(x));

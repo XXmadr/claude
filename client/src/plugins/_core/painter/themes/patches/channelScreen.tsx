@@ -1,4 +1,3 @@
-import { after } from "@api/patcher";
 import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
 import { findByFilePathLazy, findByProps, findByPropsLazy } from "@metro";
@@ -8,6 +7,7 @@ import { StyleSheet, View } from "react-native";
 import Glass from "../effects/Glass";
 import { _colorRef } from "../updater";
 import { Backdrop, BackdropContext } from "./background";
+import { afterComponent, safeAfter } from "./safeAfter";
 
 const ChannelScreen = findByFilePathLazy("modules/main_tabs_v2/native/channel/StandaloneChannelScreen.tsx", true);
 const ScrimGradient = findByPropsLazy("ChatInputScrimGradient");
@@ -69,7 +69,7 @@ function GlassScreen({ header, content, color }: { header: any; content: React.R
 }
 
 function patchHeader() {
-    return after("type", ChannelScreen, (_, ret) => {
+    return safeAfter("type", ChannelScreen, (_, ret) => {
         if (!_colorRef.current?.effect) return;
 
         const holder = findInReactTree(ret, x => {
@@ -92,7 +92,7 @@ function patchHeader() {
 }
 
 function patchInputScrim() {
-    return after("ChatInputScrimGradient", ScrimGradient, (_, ret) => {
+    return afterComponent("ChatInputScrimGradient", ScrimGradient, (_, ret) => {
         if (!_colorRef.current?.effect || !ret?.props) return;
         ret.props.style = [ret.props.style, { opacity: SCRIM_OPACITY }];
     });

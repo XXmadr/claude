@@ -1,4 +1,3 @@
-import { after } from "@api/patcher";
 import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
 import { findByFilePathLazy, findByProps } from "@metro";
@@ -9,6 +8,7 @@ import { StyleSheet, View } from "react-native";
 import Glass from "../effects/Glass";
 import { _colorRef } from "../updater";
 import { getBackground, GlassBackground, hasEffect, TRANSPARENT, useIsTabActive } from "./panels";
+import { afterComponent, safeAfter } from "./safeAfter";
 
 const NATIVE = "modules/main_tabs_v2/native/";
 
@@ -115,7 +115,7 @@ function GlassNotifications({ render, contentProps }: { render: (props: any) => 
 }
 
 function patchNotifications() {
-    return after("ThemedNotifications", Notifications, (_, ret) => {
+    return safeAfter("ThemedNotifications", Notifications, (_, ret) => {
         if (!hasEffect()) return;
 
         const holder = findInReactTree(ret, x => {
@@ -131,12 +131,12 @@ function patchNotifications() {
 
 /** Another way to open the same screen, which uses the original of the function above */
 function patchNotificationsModal() {
-    return after("ThemedNotificationsModal", Notifications, (_, ret) => {
+    return afterComponent("ThemedNotificationsModal", Notifications, (_, ret) => {
         if (hasEffect() && ret?.type) ret.type = Notifications.ThemedNotifications;
     });
 }
 
-const patchFriendScreen = (route: string, screen: any) => () => after("default", screen, (_, ret) => {
+const patchFriendScreen = (route: string, screen: any) => () => afterComponent("default", screen, (_, ret) => {
     // Some screens close themselves instead of being empty
     if (!hasEffect() || !ret) return;
 
@@ -144,7 +144,7 @@ const patchFriendScreen = (route: string, screen: any) => () => after("default",
     return <GlassScreen route={route}>{ret}</GlassScreen>;
 });
 
-const patchList = (name: string, list: any) => () => after(name, list, (_, ret) => {
+const patchList = (name: string, list: any) => () => afterComponent(name, list, (_, ret) => {
     const isGlass = useContext(GlassScreenContext);
     if (isGlass) clearBackgrounds(ret);
 });
