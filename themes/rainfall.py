@@ -44,11 +44,11 @@ PALETTES = {
     },
     "Glass": {
         "bg": ["#0a1220", "#0e1829", "#152238", "#1d2c46", "#283a58", "#364b6e"],
-        "text": ["#e6edf6", "#ffffff", "#ccd8e6", "#b0c0d2", "#5d7089"],
+        "text": ["#e6edf6", "#ffffff", "#d2dde9", "#c0cede", "#5d7089"],
         "accent": ["#8fd3ff", "#c0e6ff", "#2f6fa8", "#285f91", "#214f79"],
         "mention": ["#8fd3ff2e", "#8fd3ff3d"],
         "effect": {"color": "#d8efff", "amount": 45, "opacity": 30},
-        "background": {"url": ASSETS + "glass.jpg", "alpha": 0.6},
+        "background": {"url": ASSETS + "glass.jpg", "alpha": 0.4},
         "glass": True,
     },
 }

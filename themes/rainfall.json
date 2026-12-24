@@ -1506,13 +1506,13 @@
           "#ffffff1a"
         ],
         "CHANNELS_DEFAULT": [
-          "#b0c0d2"
+          "#c0cede"
         ],
         "CHANNELTEXTAREA_BACKGROUND": [
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#b0c0d2"
+          "#c0cede"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -1539,10 +1539,10 @@
           "#364b6e"
         ],
         "FORM_DESCRIPTION": [
-          "#b0c0d2"
+          "#c0cede"
         ],
         "FORM_HEADER": [
-          "#ccd8e6"
+          "#d2dde9"
         ],
         "FORM_LABEL": [
           "#ffffff"
@@ -1554,16 +1554,16 @@
           "#ffffff"
         ],
         "HEADER_SECONDARY": [
-          "#ccd8e6"
+          "#d2dde9"
         ],
         "ICON_ACTIVE": [
           "#ffffff"
         ],
         "ICON_DEFAULT": [
-          "#ccd8e6"
+          "#d2dde9"
         ],
         "ICON_INTERACTIVE": [
-          "#ccd8e6"
+          "#d2dde9"
         ],
         "ICON_MUTED": [
           "#5d7089"
@@ -1575,7 +1575,7 @@
           "#ffffff4d"
         ],
         "INPUT_PLACEHOLDER_TEXT": [
-          "#b0c0d2"
+          "#c0cede"
         ],
         "INTERACTIVE_ACTIVE": [
           "#ffffff"
@@ -1587,7 +1587,7 @@
           "#5d7089"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ccd8e6"
+          "#d2dde9"
         ],
         "KEYBOARD": [
           "#0a1220"
@@ -1602,7 +1602,7 @@
           "#ffffff"
         ],
         "MOBILE_TEXT_MUTED": [
-          "#b0c0d2"
+          "#c0cede"
         ],
         "MOBILE_TEXT_NORMAL": [
           "#e6edf6"
@@ -1668,13 +1668,13 @@
           "#8fd3ff"
         ],
         "TEXT_MUTED": [
-          "#b0c0d2"
+          "#c0cede"
         ],
         "TEXT_NORMAL": [
           "#e6edf6"
         ],
         "THREADS_HEADER": [
-          "#ccd8e6"
+          "#d2dde9"
         ],
         "THREADS_TEXT": [
           "#e6edf6"
@@ -1686,9 +1686,9 @@
       "rawColors": {
         "PRIMARY_100": "#ffffff",
         "PRIMARY_200": "#e6edf6",
-        "PRIMARY_300": "#ccd8e6",
-        "PRIMARY_360": "#b0c0d2",
-        "PRIMARY_400": "#b0c0d2",
+        "PRIMARY_300": "#d2dde9",
+        "PRIMARY_360": "#c0cede",
+        "PRIMARY_400": "#c0cede",
         "PRIMARY_500": "#364b6e",
         "PRIMARY_600": "#0e1829",
         "PRIMARY_630": "#0a1220",
@@ -1701,9 +1701,9 @@
         "BRAND_500": "#2f6fa8",
         "BRAND_560": "#285f91",
         "PLUM_3": "#ffffff",
-        "PLUM_9": "#ccd8e6",
-        "PLUM_10": "#ccd8e6",
-        "PLUM_13": "#b0c0d2",
+        "PLUM_9": "#d2dde9",
+        "PLUM_10": "#d2dde9",
+        "PLUM_13": "#c0cede",
         "PLUM_16": "#364b6e",
         "PLUM_17": "#1d2c46",
         "PLUM_18": "#152238",
@@ -1717,7 +1717,7 @@
       },
       "background": {
         "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/glass.jpg",
-        "alpha": 0.6
+        "alpha": 0.4
       }
     }
   ],
