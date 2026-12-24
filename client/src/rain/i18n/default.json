@@ -167,6 +167,7 @@
     "THEME_EFFECT_AMOUNT": "Amount",
     "THEME_EFFECT_COLOR": "Color",
     "THEME_EFFECT_COLOR_INVALID": "This is not a valid color",
+    "THEME_EFFECT_DRIPS": "Drips from the top",
     "THEME_EFFECT_DROPLETS": "Drops on glass",
     "THEME_EFFECT_DROPLET_GLOW": "Rainbow glow on drops",
     "THEME_EFFECT_DROPLET_SIZE": "Drop size on glass",

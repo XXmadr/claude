@@ -21,6 +21,7 @@ const SLIDERS: { key: RainNumberOption; label: keyof typeof Strings; suffix: str
     { key: "slant", label: "THEME_EFFECT_SLANT", suffix: "°" },
     { key: "opacity", label: "THEME_EFFECT_OPACITY", suffix: "%" },
     { key: "wind", label: "THEME_EFFECT_WIND", suffix: "%" },
+    { key: "drips", label: "THEME_EFFECT_DRIPS", suffix: "%" },
     { key: "droplets", label: "THEME_EFFECT_DROPLETS", suffix: "%" },
     { key: "dropletSize", label: "THEME_EFFECT_DROPLET_SIZE", suffix: "%" },
     { key: "dropletGlow", label: "THEME_EFFECT_DROPLET_GLOW", suffix: "%" },

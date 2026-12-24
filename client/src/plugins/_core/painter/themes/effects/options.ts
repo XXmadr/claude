@@ -19,6 +19,8 @@ export interface RainEffectOptions {
     opacity: number;
     /** How much the wind changes the angle, as a percentage */
     wind: number;
+    /** How many strands run down from the top, 0 to turn them off */
+    drips: number;
     /** How many drops run down the glass, 0 to turn them off */
     droplets: number;
     /** Percentage of the normal size */
@@ -31,13 +33,14 @@ export interface RainEffectOptions {
 export type EffectDefinition = Partial<Record<keyof RainEffectOptions, unknown>>;
 
 export const RAIN_LIMITS = {
-    amount: { min: 0, max: 150, default: 35 },
+    amount: { min: 0, max: 150, default: 75 },
     speed: { min: 10, max: 200, default: 100 },
-    length: { min: 4, max: 80, default: 48 },
+    length: { min: 10, max: 120, default: 60 },
     thickness: { min: 1, max: 5, default: 1 },
-    slant: { min: -30, max: 30, default: -20 },
-    opacity: { min: 5, max: 100, default: 45 },
-    wind: { min: 0, max: 100, default: 60 },
+    slant: { min: -30, max: 30, default: 8 },
+    opacity: { min: 5, max: 100, default: 55 },
+    wind: { min: 0, max: 100, default: 20 },
+    drips: { min: 0, max: 100, default: 0 },
     droplets: { min: 0, max: 100, default: 0 },
     dropletSize: { min: 50, max: 200, default: 100 },
     dropletGlow: { min: 0, max: 100, default: 0 },
@@ -73,6 +76,7 @@ export function normalizeEffect(definition: EffectDefinition | null | undefined)
         slant: number("slant"),
         opacity: number("opacity"),
         wind: number("wind"),
+        drips: number("drips"),
         droplets: number("droplets"),
         dropletSize: number("dropletSize"),
         dropletGlow: number("dropletGlow"),

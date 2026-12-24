@@ -2,24 +2,32 @@ import { findByStoreNameLazy } from "@metro";
 import { memo, ReactNode, useEffect, useMemo, useState } from "react";
 import { Animated, AppState, Easing, Image, StyleSheet, useWindowDimensions, View, ViewStyle } from "react-native";
 
-import drop from "./drop.png";
+import Drips from "./Drips";
 import Droplets from "./Droplets";
 import { RainEffectOptions } from "./options";
+import streaks1 from "./streaks1.png";
+import streaks2 from "./streaks2.png";
+import streaks3 from "./streaks3.png";
 import { getWindAngles, WIND_PERIOD } from "./wind";
 
 const AccessibilityStore = findByStoreNameLazy("AccessibilityStore");
 
-const BASE_SPEED = 230; // dp per second
-const MAX_DROPS = 200;
+const BASE_SPEED = 1000; // dp per second
+const MAX_CLUSTERS = 90;
 
-// Further layers are slower, smaller and fainter. The closest one has a few large drops which are out of focus.
-// Uneven speeds keep the layers from lining up again, so the loop isn't noticeable.
+// Each image is a cluster of streaks, so dense rain only needs a few views
+const CLUSTERS = [streaks1, streaks2, streaks3];
+const CLUSTER_WIDTH = 64;
+/** Height compared to the length of the streaks inside of it */
+const CLUSTER_HEIGHT = 3;
+
+// Further layers are slower, smaller and fainter. Uneven speeds and drifts keep the loop from being noticeable.
 const LAYERS = [
-    { share: 0.46, speed: 0.55, scale: 0.5, width: 0.7, opacity: 0.4 },
-    { share: 0.3, speed: 0.74, scale: 0.75, width: 0.85, opacity: 0.65 },
-    { share: 0.18, speed: 1, scale: 1, width: 1, opacity: 1 },
-    { share: 0.06, speed: 1.27, scale: 1.7, width: 2.4, opacity: 0.35 },
+    { share: 0.5, speed: 0.72, scale: 0.7, width: 0.85, opacity: 0.5, drift: 7300 },
+    { share: 0.35, speed: 1, scale: 1, width: 1, opacity: 0.75, drift: 5900 },
+    { share: 0.15, speed: 1.31, scale: 1.45, width: 1.5, opacity: 1, drift: 4700 },
 ];
+const DRIFT = 60;
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
@@ -33,27 +41,26 @@ interface LayerProps {
 
 /**
  * A strip with two identical halves that moves down by one half in a loop. This way the
- * whole layer needs a single native animation, no matter how many drops it has.
+ * whole layer needs a single native animation, no matter how many streaks it has.
  */
 const RainLayer = memo(function RainLayer({ options, layer, count, width, height }: LayerProps) {
     const { color, speed, thickness } = options;
-    const length = options.length * layer.scale;
-    // The image fades out towards its edges, so it has to be wider than the visible drop
-    const dropWidth = (thickness + 1) * layer.width;
+    const clusterHeight = Math.min(height, options.length * CLUSTER_HEIGHT * layer.scale);
+    const clusterWidth = CLUSTER_WIDTH * thickness * layer.width;
 
     const [progress] = useState(() => new Animated.Value(0));
-    const drops = useMemo(
-        // Drops must not cross the seam between both halves
-        () => Array.from({ length: count }, () => {
-            const dropLength = length * random(0.6, 1);
-            return {
-                left: random(0, width),
-                top: random(0, height - dropLength),
-                height: dropLength,
-                opacity: random(0.45, 1),
-            };
-        }),
-        [count, width, height, length]
+    const [drift] = useState(() => new Animated.Value(0));
+    const clusters = useMemo(
+        // Clusters must not cross the seam between both halves
+        () => Array.from({ length: count }, (_, i) => ({
+            source: { uri: CLUSTERS[i % CLUSTERS.length] },
+            style: {
+                left: random(-clusterWidth / 2 - DRIFT, width - clusterWidth / 2),
+                top: random(0, height - clusterHeight),
+                opacity: random(0.35, 1),
+            },
+        })),
+        [count, width, height, clusterWidth, clusterHeight]
     );
 
     useEffect(() => {
@@ -72,6 +79,20 @@ const RainLayer = memo(function RainLayer({ options, layer, count, width, height
         return () => animation.stop();
     }, [progress, height, speed, layer]);
 
+    useEffect(() => {
+        // Slowly moves sideways, as the same streak would otherwise fall at the same place in each loop
+        const driftTo = (toValue: number) => Animated.timing(drift, {
+            toValue,
+            duration: layer.drift,
+            easing: Easing.inOut(Easing.sin),
+            useNativeDriver: true,
+            isInteraction: false,
+        });
+        const animation = Animated.loop(Animated.sequence([driftTo(DRIFT), driftTo(0)]));
+        animation.start();
+        return () => animation.stop();
+    }, [drift, layer]);
+
     const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [-height, 0] });
 
     return (
@@ -79,16 +100,19 @@ const RainLayer = memo(function RainLayer({ options, layer, count, width, height
             style={{
                 position: "absolute", top: 0, left: 0, width, height: height * 2,
                 opacity: options.opacity / 100 * layer.opacity,
-                transform: [{ translateY }],
+                transform: [{ translateX: drift }, { translateY }],
             }}
         >
-            {[0, height].flatMap(offset => drops.map(({ top, ...style }, i) => (
+            {[0, height].flatMap(offset => clusters.map(({ source, style }, i) => (
                 <Image
                     key={`${offset}-${i}`}
-                    source={{ uri: drop }}
+                    source={source}
                     resizeMode="stretch"
                     fadeDuration={0}
-                    style={{ position: "absolute", top: top + offset, width: dropWidth, tintColor: color, ...style }}
+                    style={{
+                        position: "absolute", width: clusterWidth, height: clusterHeight,
+                        tintColor: color, ...style, top: style.top + offset,
+                    }}
                 />
             )))}
         </Animated.View>
@@ -165,10 +189,10 @@ export default memo(function RainEffect({ options, image, ...size }: RainEffectP
     // The rotated area has to be larger to still cover the corners
     const angle = Math.max(...angles.map(Math.abs)) * Math.PI / 180;
     const areaWidth = width * Math.cos(angle) + height * Math.sin(angle);
-    const areaHeight = height * Math.cos(angle) + width * Math.sin(angle) + options.length * 2;
+    const areaHeight = height * Math.cos(angle) + width * Math.sin(angle);
 
-    const density = options.amount / (window.width * window.height);
-    const total = Math.min(MAX_DROPS, density * areaWidth * areaHeight);
+    const density = options.amount * 0.4 / (window.width * window.height);
+    const total = Math.min(MAX_CLUSTERS, density * areaWidth * areaHeight);
 
     return (
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
@@ -191,6 +215,7 @@ export default memo(function RainEffect({ options, image, ...size }: RainEffectP
                     />
                 ))}
             </Wind>}
+            {options.drips > 0 && <Drips options={options} width={width} height={height} />}
             {options.droplets > 0 && <Droplets options={options} angles={angles} image={image} width={width} height={height} />}
         </View>
     );

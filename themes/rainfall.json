@@ -336,8 +336,7 @@
   },
   "effect": {
     "type": "rain",
-    "color": "#a5d8f0",
-    "droplets": 45
+    "color": "#a5d8f0"
   },
   "variants": [
     {
@@ -634,11 +633,10 @@
       },
       "effect": {
         "color": "#c9c6dc",
-        "amount": 80,
-        "speed": 125,
-        "length": 60,
-        "slant": -26,
-        "wind": 85
+        "amount": 120,
+        "length": 75,
+        "slant": 14,
+        "wind": 60
       }
     },
     {
@@ -935,10 +933,7 @@
       },
       "effect": {
         "color": "#ff5fd2",
-        "amount": 40,
-        "length": 60,
-        "opacity": 55,
-        "droplets": 45
+        "opacity": 65
       }
     },
     {
@@ -1235,11 +1230,9 @@
       },
       "effect": {
         "color": "#b0eac1",
-        "amount": 30,
+        "amount": 50,
         "speed": 80,
-        "droplets": 35,
-        "slant": -8,
-        "wind": 35
+        "slant": 4
       }
     },
     {
@@ -1420,8 +1413,7 @@
       },
       "effect": {
         "color": "#7cc4e8",
-        "opacity": 38,
-        "droplets": 35
+        "opacity": 45
       }
     },
     {
@@ -1718,9 +1710,11 @@
       },
       "effect": {
         "color": "#d8efff",
-        "amount": 15,
-        "opacity": 35,
-        "droplets": 60
+        "amount": 50,
+        "opacity": 40,
+        "droplets": 45,
+        "slant": 18,
+        "wind": 60
       },
       "background": {
         "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/glass.jpg",
@@ -2021,11 +2015,11 @@
       },
       "effect": {
         "color": "#ffffff",
-        "amount": 15,
+        "amount": 55,
         "opacity": 40,
-        "droplets": 65,
-        "slant": -24,
-        "wind": 70
+        "droplets": 50,
+        "slant": 18,
+        "wind": 60
       }
     },
     {
@@ -2321,16 +2315,926 @@
         "PLUM_23": "#050001"
       },
       "effect": {
-        "color": "#ff8a80",
-        "amount": 45,
-        "opacity": 35,
-        "droplets": 45,
-        "slant": -14,
-        "wind": 60
+        "color": "#ff4a42",
+        "amount": 120,
+        "opacity": 75
       },
       "background": {
         "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/red-city.jpg",
         "alpha": 0.5
+      }
+    },
+    {
+      "name": "Red Mist",
+      "semanticColors": {
+        "BACKGROUND_ACCENT": [
+          "#541c21"
+        ],
+        "BACKGROUND_BASE_HIGH": [
+          "#23090c"
+        ],
+        "BACKGROUND_BASE_LOW": [
+          "#0a0102"
+        ],
+        "BACKGROUND_BASE_LOWEST": [
+          "#050001"
+        ],
+        "BACKGROUND_BASE_MID": [
+          "#170507"
+        ],
+        "BACKGROUND_FLOATING": [
+          "#1a0709e6"
+        ],
+        "BACKGROUND_MENTIONED": [
+          "#ff5a5a2e"
+        ],
+        "BACKGROUND_MENTIONED_HOVER": [
+          "#ff5a5a3d"
+        ],
+        "BACKGROUND_MESSAGE_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MOBILE_PRIMARY": [
+          "#0a0102"
+        ],
+        "BACKGROUND_MOBILE_SECONDARY": [
+          "#050001"
+        ],
+        "BACKGROUND_MODIFIER_ACCENT": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_ACTIVE": [
+          "#ffffff1a"
+        ],
+        "BACKGROUND_MODIFIER_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_SELECTED": [
+          "#ffffff24"
+        ],
+        "BACKGROUND_NESTED_FLOATING": [
+          "#1a0709e6"
+        ],
+        "BACKGROUND_PRIMARY": [
+          "#0a0102"
+        ],
+        "BACKGROUND_SECONDARY": [
+          "#050001"
+        ],
+        "BACKGROUND_SECONDARY_ALT": [
+          "#170507"
+        ],
+        "BACKGROUND_SURFACE_HIGH": [
+          "#170507"
+        ],
+        "BACKGROUND_SURFACE_HIGHEST": [
+          "#23090c"
+        ],
+        "BACKGROUND_TERTIARY": [
+          "#050001"
+        ],
+        "BORDER_MUTED": [
+          "#ffffff33"
+        ],
+        "BORDER_STRONG": [
+          "#ffffff4d"
+        ],
+        "BORDER_SUBTLE": [
+          "#ffffff33"
+        ],
+        "CARD_BACKGROUND_DEFAULT": [
+          "#ffffff1a"
+        ],
+        "CARD_PRIMARY_BG": [
+          "#ffffff1a"
+        ],
+        "CARD_SECONDARY_BG": [
+          "#ffffff1a"
+        ],
+        "CHANNELS_DEFAULT": [
+          "#dec8c8"
+        ],
+        "CHANNELTEXTAREA_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHANNEL_ICON": [
+          "#ffffff99"
+        ],
+        "CHANNEL_ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "CHANNEL_ICON_HOVER": [
+          "#ffd2cf"
+        ],
+        "CHAT_BACKGROUND": [
+          "#0a0102"
+        ],
+        "CHAT_INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHAT_INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "DEPRECATED_CARD_BG": [
+          "#170507"
+        ],
+        "FOCUS_PRIMARY": [
+          "#ffb3ae"
+        ],
+        "FOCUS_SECONDARY": [
+          "#541c21"
+        ],
+        "FORM_DESCRIPTION": [
+          "#dec8c8"
+        ],
+        "FORM_HEADER": [
+          "#ead8d8"
+        ],
+        "FORM_LABEL": [
+          "#ffffff"
+        ],
+        "FORM_TEXT": [
+          "#f3e6e6"
+        ],
+        "HEADER_PRIMARY": [
+          "#ffffff"
+        ],
+        "HEADER_SECONDARY": [
+          "#ead8d8"
+        ],
+        "ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "ICON_DEFAULT": [
+          "#ffffffc4"
+        ],
+        "ICON_INTERACTIVE": [
+          "#ffffffc4"
+        ],
+        "ICON_MUTED": [
+          "#7a5557"
+        ],
+        "INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "INPUT_PLACEHOLDER_TEXT": [
+          "#dec8c8"
+        ],
+        "INTERACTIVE_ACTIVE": [
+          "#ffffff"
+        ],
+        "INTERACTIVE_HOVER": [
+          "#ffd2cf"
+        ],
+        "INTERACTIVE_MUTED": [
+          "#7a5557"
+        ],
+        "INTERACTIVE_NORMAL": [
+          "#ffffffc4"
+        ],
+        "KEYBOARD": [
+          "#050001"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_DEFAULT": [
+          "#ff5a5a2e"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_HOVER": [
+          "#ff5a5a3d"
+        ],
+        "MOBILE_TEXT_HEADING_PRIMARY": [
+          "#ffffff"
+        ],
+        "MOBILE_TEXT_MUTED": [
+          "#dec8c8"
+        ],
+        "MOBILE_TEXT_NORMAL": [
+          "#f3e6e6"
+        ],
+        "MODAL_BACKGROUND": [
+          "#0a0102"
+        ],
+        "MODAL_FOOTER_BACKGROUND": [
+          "#170507"
+        ],
+        "POPOUT_GREY": [
+          "#1a0709e6"
+        ],
+        "POPUP_BG": [
+          "#1a0709e6"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND": [
+          "#a3222a"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_ACTIVE": [
+          "#74161c"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_HOVER": [
+          "#8b1c23"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_TEXT": [
+          "#ffffff"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND": [
+          "#ffffff24"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_ACTIVE": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_HOVER": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BORDER": [
+          "#ffffff4d"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_TEXT": [
+          "#f3e6e6"
+        ],
+        "SCROLLBAR_AUTO_THUMB": [
+          "#541c21"
+        ],
+        "SCROLLBAR_AUTO_TRACK": [
+          "#23090c"
+        ],
+        "SCROLLBAR_THIN_THUMB": [
+          "#341014"
+        ],
+        "SPOILER_HIDDEN_BACKGROUND": [
+          "#341014"
+        ],
+        "SPOILER_REVEALED_BACKGROUND": [
+          "#170507"
+        ],
+        "STATUS_NORMAL": [
+          "#7a5557"
+        ],
+        "TEXT_LINK": [
+          "#ffb3ae"
+        ],
+        "TEXT_MUTED": [
+          "#dec8c8"
+        ],
+        "TEXT_NORMAL": [
+          "#f3e6e6"
+        ],
+        "THREADS_HEADER": [
+          "#ead8d8"
+        ],
+        "THREADS_TEXT": [
+          "#f3e6e6"
+        ],
+        "THREAD_CHANNEL_SPINE": [
+          "#341014"
+        ]
+      },
+      "rawColors": {
+        "PRIMARY_100": "#ffffff",
+        "PRIMARY_200": "#f3e6e6",
+        "PRIMARY_300": "#ead8d8",
+        "PRIMARY_360": "#dec8c8",
+        "PRIMARY_400": "#dec8c8",
+        "PRIMARY_500": "#541c21",
+        "PRIMARY_600": "#0a0102",
+        "PRIMARY_630": "#050001",
+        "PRIMARY_660": "#170507",
+        "PRIMARY_700": "#050001",
+        "PRIMARY_800": "#050001",
+        "WHITE_500": "#ffffff",
+        "BRAND_260": "#ffd2cf",
+        "BRAND_360": "#ffb3ae",
+        "BRAND_500": "#a3222a",
+        "BRAND_560": "#8b1c23",
+        "PLUM_3": "#ffffff",
+        "PLUM_9": "#ead8d8",
+        "PLUM_10": "#ead8d8",
+        "PLUM_13": "#dec8c8",
+        "PLUM_16": "#541c21",
+        "PLUM_17": "#23090c",
+        "PLUM_18": "#170507",
+        "PLUM_20": "#0a0102",
+        "PLUM_23": "#050001"
+      },
+      "effect": {
+        "color": "#ff9d8c",
+        "amount": 95,
+        "opacity": 60,
+        "slant": 2
+      },
+      "background": {
+        "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/red-mist.jpg",
+        "alpha": 0.6
+      }
+    },
+    {
+      "name": "Red Harbor",
+      "semanticColors": {
+        "BACKGROUND_ACCENT": [
+          "#541c21"
+        ],
+        "BACKGROUND_BASE_HIGH": [
+          "#23090c"
+        ],
+        "BACKGROUND_BASE_LOW": [
+          "#0a0102"
+        ],
+        "BACKGROUND_BASE_LOWEST": [
+          "#050001"
+        ],
+        "BACKGROUND_BASE_MID": [
+          "#170507"
+        ],
+        "BACKGROUND_FLOATING": [
+          "#1a0709e6"
+        ],
+        "BACKGROUND_MENTIONED": [
+          "#ff5a5a2e"
+        ],
+        "BACKGROUND_MENTIONED_HOVER": [
+          "#ff5a5a3d"
+        ],
+        "BACKGROUND_MESSAGE_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MOBILE_PRIMARY": [
+          "#0a0102"
+        ],
+        "BACKGROUND_MOBILE_SECONDARY": [
+          "#050001"
+        ],
+        "BACKGROUND_MODIFIER_ACCENT": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_ACTIVE": [
+          "#ffffff1a"
+        ],
+        "BACKGROUND_MODIFIER_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_SELECTED": [
+          "#ffffff24"
+        ],
+        "BACKGROUND_NESTED_FLOATING": [
+          "#1a0709e6"
+        ],
+        "BACKGROUND_PRIMARY": [
+          "#0a0102"
+        ],
+        "BACKGROUND_SECONDARY": [
+          "#050001"
+        ],
+        "BACKGROUND_SECONDARY_ALT": [
+          "#170507"
+        ],
+        "BACKGROUND_SURFACE_HIGH": [
+          "#170507"
+        ],
+        "BACKGROUND_SURFACE_HIGHEST": [
+          "#23090c"
+        ],
+        "BACKGROUND_TERTIARY": [
+          "#050001"
+        ],
+        "BORDER_MUTED": [
+          "#ffffff33"
+        ],
+        "BORDER_STRONG": [
+          "#ffffff4d"
+        ],
+        "BORDER_SUBTLE": [
+          "#ffffff33"
+        ],
+        "CARD_BACKGROUND_DEFAULT": [
+          "#ffffff1a"
+        ],
+        "CARD_PRIMARY_BG": [
+          "#ffffff1a"
+        ],
+        "CARD_SECONDARY_BG": [
+          "#ffffff1a"
+        ],
+        "CHANNELS_DEFAULT": [
+          "#dec8c8"
+        ],
+        "CHANNELTEXTAREA_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHANNEL_ICON": [
+          "#ffffff99"
+        ],
+        "CHANNEL_ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "CHANNEL_ICON_HOVER": [
+          "#ffd2cf"
+        ],
+        "CHAT_BACKGROUND": [
+          "#0a0102"
+        ],
+        "CHAT_INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHAT_INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "DEPRECATED_CARD_BG": [
+          "#170507"
+        ],
+        "FOCUS_PRIMARY": [
+          "#ffb3ae"
+        ],
+        "FOCUS_SECONDARY": [
+          "#541c21"
+        ],
+        "FORM_DESCRIPTION": [
+          "#dec8c8"
+        ],
+        "FORM_HEADER": [
+          "#ead8d8"
+        ],
+        "FORM_LABEL": [
+          "#ffffff"
+        ],
+        "FORM_TEXT": [
+          "#f3e6e6"
+        ],
+        "HEADER_PRIMARY": [
+          "#ffffff"
+        ],
+        "HEADER_SECONDARY": [
+          "#ead8d8"
+        ],
+        "ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "ICON_DEFAULT": [
+          "#ffffffc4"
+        ],
+        "ICON_INTERACTIVE": [
+          "#ffffffc4"
+        ],
+        "ICON_MUTED": [
+          "#7a5557"
+        ],
+        "INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "INPUT_PLACEHOLDER_TEXT": [
+          "#dec8c8"
+        ],
+        "INTERACTIVE_ACTIVE": [
+          "#ffffff"
+        ],
+        "INTERACTIVE_HOVER": [
+          "#ffd2cf"
+        ],
+        "INTERACTIVE_MUTED": [
+          "#7a5557"
+        ],
+        "INTERACTIVE_NORMAL": [
+          "#ffffffc4"
+        ],
+        "KEYBOARD": [
+          "#050001"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_DEFAULT": [
+          "#ff5a5a2e"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_HOVER": [
+          "#ff5a5a3d"
+        ],
+        "MOBILE_TEXT_HEADING_PRIMARY": [
+          "#ffffff"
+        ],
+        "MOBILE_TEXT_MUTED": [
+          "#dec8c8"
+        ],
+        "MOBILE_TEXT_NORMAL": [
+          "#f3e6e6"
+        ],
+        "MODAL_BACKGROUND": [
+          "#0a0102"
+        ],
+        "MODAL_FOOTER_BACKGROUND": [
+          "#170507"
+        ],
+        "POPOUT_GREY": [
+          "#1a0709e6"
+        ],
+        "POPUP_BG": [
+          "#1a0709e6"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND": [
+          "#a3222a"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_ACTIVE": [
+          "#74161c"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_HOVER": [
+          "#8b1c23"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_TEXT": [
+          "#ffffff"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND": [
+          "#ffffff24"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_ACTIVE": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_HOVER": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BORDER": [
+          "#ffffff4d"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_TEXT": [
+          "#f3e6e6"
+        ],
+        "SCROLLBAR_AUTO_THUMB": [
+          "#541c21"
+        ],
+        "SCROLLBAR_AUTO_TRACK": [
+          "#23090c"
+        ],
+        "SCROLLBAR_THIN_THUMB": [
+          "#341014"
+        ],
+        "SPOILER_HIDDEN_BACKGROUND": [
+          "#341014"
+        ],
+        "SPOILER_REVEALED_BACKGROUND": [
+          "#170507"
+        ],
+        "STATUS_NORMAL": [
+          "#7a5557"
+        ],
+        "TEXT_LINK": [
+          "#ffb3ae"
+        ],
+        "TEXT_MUTED": [
+          "#dec8c8"
+        ],
+        "TEXT_NORMAL": [
+          "#f3e6e6"
+        ],
+        "THREADS_HEADER": [
+          "#ead8d8"
+        ],
+        "THREADS_TEXT": [
+          "#f3e6e6"
+        ],
+        "THREAD_CHANNEL_SPINE": [
+          "#341014"
+        ]
+      },
+      "rawColors": {
+        "PRIMARY_100": "#ffffff",
+        "PRIMARY_200": "#f3e6e6",
+        "PRIMARY_300": "#ead8d8",
+        "PRIMARY_360": "#dec8c8",
+        "PRIMARY_400": "#dec8c8",
+        "PRIMARY_500": "#541c21",
+        "PRIMARY_600": "#0a0102",
+        "PRIMARY_630": "#050001",
+        "PRIMARY_660": "#170507",
+        "PRIMARY_700": "#050001",
+        "PRIMARY_800": "#050001",
+        "WHITE_500": "#ffffff",
+        "BRAND_260": "#ffd2cf",
+        "BRAND_360": "#ffb3ae",
+        "BRAND_500": "#a3222a",
+        "BRAND_560": "#8b1c23",
+        "PLUM_3": "#ffffff",
+        "PLUM_9": "#ead8d8",
+        "PLUM_10": "#ead8d8",
+        "PLUM_13": "#dec8c8",
+        "PLUM_16": "#541c21",
+        "PLUM_17": "#23090c",
+        "PLUM_18": "#170507",
+        "PLUM_20": "#0a0102",
+        "PLUM_23": "#050001"
+      },
+      "effect": {
+        "color": "#ff3a3a",
+        "amount": 55,
+        "opacity": 55,
+        "slant": 0,
+        "wind": 10,
+        "drips": 60
+      },
+      "background": {
+        "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/red-harbor.jpg",
+        "alpha": 0.6
+      }
+    },
+    {
+      "name": "Red Drip",
+      "semanticColors": {
+        "BACKGROUND_ACCENT": [
+          "#541c21"
+        ],
+        "BACKGROUND_BASE_HIGH": [
+          "#23090c"
+        ],
+        "BACKGROUND_BASE_LOW": [
+          "#0a0102"
+        ],
+        "BACKGROUND_BASE_LOWEST": [
+          "#050001"
+        ],
+        "BACKGROUND_BASE_MID": [
+          "#170507"
+        ],
+        "BACKGROUND_FLOATING": [
+          "#1a0709e6"
+        ],
+        "BACKGROUND_MENTIONED": [
+          "#ff5a5a2e"
+        ],
+        "BACKGROUND_MENTIONED_HOVER": [
+          "#ff5a5a3d"
+        ],
+        "BACKGROUND_MESSAGE_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MOBILE_PRIMARY": [
+          "#0a0102"
+        ],
+        "BACKGROUND_MOBILE_SECONDARY": [
+          "#050001"
+        ],
+        "BACKGROUND_MODIFIER_ACCENT": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_ACTIVE": [
+          "#ffffff1a"
+        ],
+        "BACKGROUND_MODIFIER_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_SELECTED": [
+          "#ffffff24"
+        ],
+        "BACKGROUND_NESTED_FLOATING": [
+          "#1a0709e6"
+        ],
+        "BACKGROUND_PRIMARY": [
+          "#0a0102"
+        ],
+        "BACKGROUND_SECONDARY": [
+          "#050001"
+        ],
+        "BACKGROUND_SECONDARY_ALT": [
+          "#170507"
+        ],
+        "BACKGROUND_SURFACE_HIGH": [
+          "#170507"
+        ],
+        "BACKGROUND_SURFACE_HIGHEST": [
+          "#23090c"
+        ],
+        "BACKGROUND_TERTIARY": [
+          "#050001"
+        ],
+        "BORDER_MUTED": [
+          "#ffffff33"
+        ],
+        "BORDER_STRONG": [
+          "#ffffff4d"
+        ],
+        "BORDER_SUBTLE": [
+          "#ffffff33"
+        ],
+        "CARD_BACKGROUND_DEFAULT": [
+          "#ffffff1a"
+        ],
+        "CARD_PRIMARY_BG": [
+          "#ffffff1a"
+        ],
+        "CARD_SECONDARY_BG": [
+          "#ffffff1a"
+        ],
+        "CHANNELS_DEFAULT": [
+          "#dec8c8"
+        ],
+        "CHANNELTEXTAREA_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHANNEL_ICON": [
+          "#ffffff99"
+        ],
+        "CHANNEL_ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "CHANNEL_ICON_HOVER": [
+          "#ffd2cf"
+        ],
+        "CHAT_BACKGROUND": [
+          "#0a0102"
+        ],
+        "CHAT_INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHAT_INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "DEPRECATED_CARD_BG": [
+          "#170507"
+        ],
+        "FOCUS_PRIMARY": [
+          "#ffb3ae"
+        ],
+        "FOCUS_SECONDARY": [
+          "#541c21"
+        ],
+        "FORM_DESCRIPTION": [
+          "#dec8c8"
+        ],
+        "FORM_HEADER": [
+          "#ead8d8"
+        ],
+        "FORM_LABEL": [
+          "#ffffff"
+        ],
+        "FORM_TEXT": [
+          "#f3e6e6"
+        ],
+        "HEADER_PRIMARY": [
+          "#ffffff"
+        ],
+        "HEADER_SECONDARY": [
+          "#ead8d8"
+        ],
+        "ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "ICON_DEFAULT": [
+          "#ffffffc4"
+        ],
+        "ICON_INTERACTIVE": [
+          "#ffffffc4"
+        ],
+        "ICON_MUTED": [
+          "#7a5557"
+        ],
+        "INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "INPUT_PLACEHOLDER_TEXT": [
+          "#dec8c8"
+        ],
+        "INTERACTIVE_ACTIVE": [
+          "#ffffff"
+        ],
+        "INTERACTIVE_HOVER": [
+          "#ffd2cf"
+        ],
+        "INTERACTIVE_MUTED": [
+          "#7a5557"
+        ],
+        "INTERACTIVE_NORMAL": [
+          "#ffffffc4"
+        ],
+        "KEYBOARD": [
+          "#050001"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_DEFAULT": [
+          "#ff5a5a2e"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_HOVER": [
+          "#ff5a5a3d"
+        ],
+        "MOBILE_TEXT_HEADING_PRIMARY": [
+          "#ffffff"
+        ],
+        "MOBILE_TEXT_MUTED": [
+          "#dec8c8"
+        ],
+        "MOBILE_TEXT_NORMAL": [
+          "#f3e6e6"
+        ],
+        "MODAL_BACKGROUND": [
+          "#0a0102"
+        ],
+        "MODAL_FOOTER_BACKGROUND": [
+          "#170507"
+        ],
+        "POPOUT_GREY": [
+          "#1a0709e6"
+        ],
+        "POPUP_BG": [
+          "#1a0709e6"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND": [
+          "#a3222a"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_ACTIVE": [
+          "#74161c"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_HOVER": [
+          "#8b1c23"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_TEXT": [
+          "#ffffff"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND": [
+          "#ffffff24"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_ACTIVE": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_HOVER": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BORDER": [
+          "#ffffff4d"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_TEXT": [
+          "#f3e6e6"
+        ],
+        "SCROLLBAR_AUTO_THUMB": [
+          "#541c21"
+        ],
+        "SCROLLBAR_AUTO_TRACK": [
+          "#23090c"
+        ],
+        "SCROLLBAR_THIN_THUMB": [
+          "#341014"
+        ],
+        "SPOILER_HIDDEN_BACKGROUND": [
+          "#341014"
+        ],
+        "SPOILER_REVEALED_BACKGROUND": [
+          "#170507"
+        ],
+        "STATUS_NORMAL": [
+          "#7a5557"
+        ],
+        "TEXT_LINK": [
+          "#ffb3ae"
+        ],
+        "TEXT_MUTED": [
+          "#dec8c8"
+        ],
+        "TEXT_NORMAL": [
+          "#f3e6e6"
+        ],
+        "THREADS_HEADER": [
+          "#ead8d8"
+        ],
+        "THREADS_TEXT": [
+          "#f3e6e6"
+        ],
+        "THREAD_CHANNEL_SPINE": [
+          "#341014"
+        ]
+      },
+      "rawColors": {
+        "PRIMARY_100": "#ffffff",
+        "PRIMARY_200": "#f3e6e6",
+        "PRIMARY_300": "#ead8d8",
+        "PRIMARY_360": "#dec8c8",
+        "PRIMARY_400": "#dec8c8",
+        "PRIMARY_500": "#541c21",
+        "PRIMARY_600": "#0a0102",
+        "PRIMARY_630": "#050001",
+        "PRIMARY_660": "#170507",
+        "PRIMARY_700": "#050001",
+        "PRIMARY_800": "#050001",
+        "WHITE_500": "#ffffff",
+        "BRAND_260": "#ffd2cf",
+        "BRAND_360": "#ffb3ae",
+        "BRAND_500": "#a3222a",
+        "BRAND_560": "#8b1c23",
+        "PLUM_3": "#ffffff",
+        "PLUM_9": "#ead8d8",
+        "PLUM_10": "#ead8d8",
+        "PLUM_13": "#dec8c8",
+        "PLUM_16": "#541c21",
+        "PLUM_17": "#23090c",
+        "PLUM_18": "#170507",
+        "PLUM_20": "#0a0102",
+        "PLUM_23": "#050001"
+      },
+      "effect": {
+        "color": "#ff2a2a",
+        "amount": 45,
+        "opacity": 45,
+        "slant": 3,
+        "wind": 10,
+        "drips": 100
+      },
+      "background": {
+        "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/red-drip.jpg",
+        "alpha": 0.6
       }
     }
   ],
