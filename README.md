@@ -1,6 +1,6 @@
 # Rain custom settings
 
-A modified version of [Rain](https://codeberg.org/raincord/rain), a Discord client mod for mobile. It lets you install themes from a file or by pasting them, not just from a link. Themes can also have several colour variants and animated rain, drips, water drops and wind behind the chat, channel list and member list, with glass panels on top. Themes can also bring their own icons, which are off until you turn them on.
+A modified version of [Rain](https://codeberg.org/raincord/rain), a Discord client mod for mobile. It lets you install themes from a file or by pasting them, not just from a link. Themes can also have several colour variants and animated rain, drips, water drops and wind behind the chat, channel list, member list, friends and notifications, with glass panels on top. Themes can also bring their own icons, which are off until you turn them on.
 
 This is an unofficial version and isn't made by the Rain team.
 

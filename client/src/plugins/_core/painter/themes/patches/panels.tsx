@@ -3,7 +3,6 @@ import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
 import { findByFilePathLazy, findByProps } from "@metro";
 import { NavigationNative } from "@metro/common";
-import chroma from "chroma-js";
 import { createContext, useContext } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -26,13 +25,13 @@ const GUILD_HEADER_VEIL = 0.86;
 /** How much is left of the solid fade behind the bar at the bottom */
 const SHADE_OPACITY = 0.45;
 
-const TRANSPARENT = { backgroundColor: "transparent" };
+export const TRANSPARENT = { backgroundColor: "transparent" };
 
 /** Whether a chat is open on top of the tabs */
 const TabsCoveredContext = createContext(false);
 
-const hasEffect = () => Boolean(_colorRef.current?.effect);
-const getBackground = (element: any) => StyleSheet.flatten(element?.props?.style)?.backgroundColor;
+export const hasEffect = () => Boolean(_colorRef.current?.effect);
+export const getBackground = (element: any) => StyleSheet.flatten(element?.props?.style)?.backgroundColor;
 
 /** An experiment of Discord which puts an opaque layer between the server list and the panel next to it */
 function hasHomeDrawer(): boolean {
@@ -44,7 +43,8 @@ function hasHomeDrawer(): boolean {
     }
 }
 
-function useIsTabActive() {
+/** Whether this screen is the one being looked at */
+export function useIsTabActive() {
     const isFocused = NavigationNative.useIsFocused();
     const isCovered = useContext(TabsCoveredContext);
     return isFocused && !isCovered;
@@ -70,6 +70,16 @@ function HomeDrawerBackdrop({ color }: { color: string; }) {
 function PanelGlass({ color }: { color: string; }) {
     return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         {hasHomeDrawer() && <HomeDrawerBackdrop color={color} />}
+        <Glass color={color} veil={PANEL_VEIL} shine={0.4} edge={false} />
+    </View>;
+}
+
+/** Wallpaper, effect and glass for a screen that isn't on top of the shared backdrop */
+export function GlassBackground({ active }: { active: boolean; }) {
+    const color = _colorRef.current?.semantic.BACKGROUND_BASE_LOW?.value ?? "#000000";
+
+    return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Backdrop color={color} active={active} />
         <Glass color={color} veil={PANEL_VEIL} shine={0.4} edge={false} />
     </View>;
 }
@@ -155,12 +165,9 @@ function patchChannelDetails() {
         const container = findInReactTree(ret, x => x?.props && "accessibilityViewIsModal" in x.props && getBackground(x));
         if (!container) return;
 
-        // Its own color is the one of menus, which can be translucent and is lighter than other panels
-        const color = _colorRef.current?.semantic.BACKGROUND_BASE_LOW?.value ?? chroma(getBackground(container)).alpha(1).hex();
         container.props.style = [container.props.style, TRANSPARENT];
         container.props.children = <>
-            <Backdrop color={color} active={props?.isShowing !== false} />
-            <Glass color={color} veil={PANEL_VEIL} shine={0.4} edge={false} />
+            <GlassBackground active={props?.isShowing !== false} />
             {container.props.children}
         </>;
     });
