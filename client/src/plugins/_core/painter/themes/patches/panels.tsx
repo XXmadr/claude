@@ -150,13 +150,32 @@ function getMessagesPanel(render: Panel) {
     return panel;
 }
 
-/** Messages can hold on to the panel from before it was patched */
+/** Before the shared panel was used for them, messages had a plain background of their own. Discord 344 is like that. */
+function replaceMessagesBackground(container: any) {
+    const color = getBackground(container);
+    container.props.style = [container.props.style, TRANSPARENT, { overflow: "hidden" }];
+    container.props.children = <>
+        <PanelTint name="Messages panel" color={color}>
+            <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: color }]} />
+        </PanelTint>
+        {container.props.children}
+    </>;
+}
+
 function patchMessages() {
     return after("type", MessagesTab, (_, ret) => {
-        const panel = findInReactTree(ret, x => typeof x?.type === "function"
-            && x.props && "style" in x.props && x.props.children?.props?.backgroundColor);
-        reportStatus("Messages", panel ? "panel found" : `panel not found: ${describeChildren(ret)}`);
-        if (panel) panel.type = getMessagesPanel(panel.type);
+        // The child tells icons which color is behind them, so it always has one
+        const panel = findInReactTree(ret, x => x?.props && "style" in x.props && x.props.children?.props?.backgroundColor);
+        if (!panel) return reportStatus("Messages", `panel not found: ${describeChildren(ret)}`);
+
+        if (getBackground(panel)) {
+            reportStatus("Messages", "own background");
+            replaceMessagesBackground(panel);
+        } else if (typeof panel.type === "function") {
+            // Can be the panel from before it was patched
+            reportStatus("Messages", "shared panel");
+            panel.type = getMessagesPanel(panel.type);
+        }
     });
 }
 
