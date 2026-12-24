@@ -1,11 +1,13 @@
+import { getDebugInfo } from "@api/debug";
 import { semanticColors } from "@api/ui/components/color";
 import { SliderRow } from "@api/ui/components/SliderRow";
 import { Strings } from "@i18n";
-import { Button, Card, Stack, TableRadioGroup, TableRadioRow, TableRowGroup, TableSwitchRow, TextInput } from "@metro/common/components";
+import { Button, Card, Stack, TableRadioGroup, TableRadioRow, TableRow, TableRowGroup, TableSwitchRow, TextInput } from "@metro/common/components";
 import { configureTheme, resolveTheme, useThemes } from "@plugins/_core/painter/themes";
 import { ThemeConfig, useThemeConfigs } from "@plugins/_core/painter/themes/config";
 import { EffectDefinition, normalizeEffect, RAIN_LIMITS, RainNumberOption } from "@plugins/_core/painter/themes/effects/options";
 import RainEffect from "@plugins/_core/painter/themes/effects/RainEffect";
+import { getStatuses, GLASS_BUILD } from "@plugins/_core/painter/themes/status";
 import chroma from "chroma-js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -64,6 +66,7 @@ export default function ThemeConfigPage({ id }: { id: string; }) {
     if (!theme || !resolved) return null;
 
     const effect = normalizeEffect(resolved.effect);
+    const { discord } = getDebugInfo();
     const updateEffect = (change: EffectDefinition) => updateConfig({ ...config, effect: { ...config.effect, ...change } });
 
     const color = colorInput ?? effect?.color ?? "";
@@ -147,6 +150,12 @@ export default function ThemeConfigPage({ id }: { id: string; }) {
                         }}
                     />
                 </Card>}
+
+                {effect && <TableRowGroup title={Strings.THEME_GLASS_STATUS}>
+                    <TableRow label={Strings.THEME_GLASS_BUILD} subLabel={String(GLASS_BUILD)} />
+                    <TableRow label={Strings.DISCORD} subLabel={`${discord.version} (${discord.build})`} />
+                    {getStatuses().map(([name, status]) => <TableRow key={name} label={name} subLabel={status} />)}
+                </TableRowGroup>}
             </Stack>
         </ScrollView>
     );

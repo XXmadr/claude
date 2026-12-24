@@ -8,6 +8,7 @@ import { StyleSheet, View } from "react-native";
 
 import Glass from "../effects/Glass";
 import { useActiveEffect } from "../effects/options";
+import { describeChildren, reportStatus } from "../status";
 import { _colorRef } from "../updater";
 import { Backdrop } from "./background";
 
@@ -107,24 +108,29 @@ function patchMainChannels() {
 }
 
 /** Messages are often drawn before the theme is ready, and rarely again after that, so this has to notice it by itself */
-function PanelTint({ color, children }: { color: string; children: ReactNode; }) {
+function PanelTint({ name, color, children }: { name: string; color: string; children: ReactNode; }) {
     const effect = useActiveEffect(state => state.effect);
+    reportStatus(`${name} glass`, effect ? `drawn over ${color}` : "off, as the theme has no effect");
     return effect ? <PanelGlass color={color} /> : children;
 }
 
-function replacePanelTint(panel: any) {
+function replacePanelTint(panel: any, name: string) {
+    reportStatus(`${name} contents`, describeChildren(panel));
     const children = panel?.props?.children;
     if (!Array.isArray(children)) return;
 
     // Not found if this was already done, as the replacement has no style
     const tint = children.findIndex(getBackground);
     if (tint === -1) return;
-    children[tint] = <PanelTint color={getBackground(children[tint])}>{children[tint]}</PanelTint>;
+    children[tint] = <PanelTint name={name} color={getBackground(children[tint])}>{children[tint]}</PanelTint>;
 }
 
 /** The panel that has either the channels or the direct messages */
 function patchListPanel() {
-    return after("default", ListPanel, (_, ret) => replacePanelTint(ret));
+    return after("default", ListPanel, (_, ret) => {
+        reportStatus("Shared panel", "drawn");
+        replacePanelTint(ret, "Shared panel");
+    });
 }
 
 type Panel = (props: any) => any;
@@ -136,7 +142,7 @@ function getMessagesPanel(render: Panel) {
     if (!panel) {
         panel = props => {
             const ret = render(props);
-            replacePanelTint(ret);
+            replacePanelTint(ret, "Messages panel");
             return ret;
         };
         messagesPanels.set(render, panel);
@@ -149,6 +155,7 @@ function patchMessages() {
     return after("type", MessagesTab, (_, ret) => {
         const panel = findInReactTree(ret, x => typeof x?.type === "function"
             && x.props && "style" in x.props && x.props.children?.props?.backgroundColor);
+        reportStatus("Messages", panel ? "panel found" : `panel not found: ${describeChildren(ret)}`);
         if (panel) panel.type = getMessagesPanel(panel.type);
     });
 }
@@ -211,18 +218,20 @@ function patchChannelDetails() {
 
 export default function patchPanels() {
     // Separate, as each of these can be missing on some versions of Discord
-    const patches = [
-        patchTabsPanel,
-        patchMainChannels,
-        patchListPanel,
-        patchGuildHeader,
-        patchFloatingShade,
-        patchChannelDetails,
-        patchMessages,
-    ].map(patch => {
+    const patches = Object.entries({
+        "Tabs": patchTabsPanel,
+        "Left side": patchMainChannels,
+        "Shared panel": patchListPanel,
+        "Server header": patchGuildHeader,
+        "Bottom shade": patchFloatingShade,
+        "Channel details": patchChannelDetails,
+        "Messages": patchMessages,
+    }).map(([name, patch]) => {
         try {
+            reportStatus(name, "not drawn yet");
             return patch();
         } catch (e) {
+            reportStatus(name, `failed: ${e}`);
             logger.error("Failed to patch the panels.", e);
             return () => { };
         }
