@@ -59,6 +59,15 @@ PALETTES = {
         "effect": {"color": "#ffffff", "amount": 15, "opacity": 40, "droplets": 65, "slant": -24, "wind": 70},
         "glass": "#14161ae6",
     },
+    "Red City": {
+        "bg": ["#050001", "#0a0102", "#170507", "#23090c", "#341014", "#541c21"],
+        "text": ["#f3e6e6", "#ffffff", "#ead8d8", "#dec8c8", "#7a5557"],
+        "accent": ["#ffb3ae", "#ffd2cf", "#a3222a", "#8b1c23", "#74161c"],
+        "mention": ["#ff5a5a2e", "#ff5a5a3d"],
+        "effect": {"color": "#ff8a80", "amount": 45, "opacity": 35, "droplets": 45, "slant": -14, "wind": 60},
+        "background": {"url": ASSETS + "red-city.jpg", "alpha": 0.5},
+        "glass": "#1a0709e6",
+    },
 }
 
 # Set by "glass", which is the color of menus and popups. Translucent white, so surfaces take on whatever is behind them. Menus and popups

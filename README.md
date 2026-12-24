@@ -18,7 +18,7 @@ You need Rain installed on your phone first.
 
 ## Adding a theme
 
-1. Download a theme, such as [Rainfall](themes/rainfall.json), a rainy night theme with seven looks, including two see-through glass ones.
+1. Download a theme, such as [Rainfall](themes/rainfall.json), a rainy night theme with eight looks, including see-through glass ones and a red city skyline.
 2. In Rain, open **Themes** and tap **+**.
 3. Tap **Choose file** and pick the theme, or paste its contents.
 4. Select the theme in the list.
