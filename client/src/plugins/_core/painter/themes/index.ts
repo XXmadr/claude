@@ -8,6 +8,7 @@ import { Platform } from "react-native";
 import { create } from "zustand";
 import { createJSONStorage,persist } from "zustand/middleware";
 
+import initPlus from "../plus/stuff/loader";
 import initColors from "./colors";
 import { isThemeConfigurable, resolveTheme, ThemeConfig, useThemeConfigs, waitForThemeConfigsHydration } from "./config";
 import { normalizeEffect, useActiveEffect } from "./effects/options";
@@ -79,6 +80,10 @@ function processColors(data: ThemeManifest | ThemeVariant) {
 
 function processData(data: ThemeManifest) {
     processColors(data);
+
+    if (data.icons != null && (typeof data.icons.name !== "string" || typeof data.icons.url !== "string")) {
+        throw new Error("The theme has an invalid icon pack");
+    }
 
     if (data.variants != null) {
         if (!Array.isArray(data.variants) || data.variants.some(v => typeof v?.name !== "string" || !v.name)) {
@@ -321,6 +326,7 @@ export async function installThemeFromInput(input: string) {
 export async function configureTheme(id: string, config: ThemeConfig) {
     const { configs, setConfig } = useThemeConfigs.getState();
     const variantChanged = configs[id]?.variant !== config.variant;
+    const iconsChanged = (configs[id]?.icons ?? true) !== (config.icons ?? true);
     setConfig(id, config);
 
     const theme = useThemes.getState().themes[id];
@@ -333,6 +339,7 @@ export async function configureTheme(id: string, config: ThemeConfig) {
     } else {
         useActiveEffect.setState({ effect: normalizeEffect(data.effect) });
     }
+    if (iconsChanged) await initPlus();
 }
 
 export async function selectTheme(theme: ThemeInfo | null, write = true) {

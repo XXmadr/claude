@@ -22,6 +22,8 @@ export default function patchIcons(
     config: IconpackConfig,
 ) {
     const { iconpack } = state.iconpack;
+    // Checked for every image that gets rendered
+    const files = new Set(tree);
 
     if (config.biggerStatus) {
         patches.push(
@@ -69,8 +71,8 @@ export default function patchIcons(
                                             `${asset.name}${iconpack.suffix}.${asset.type}`,
                                         ].join("/"),
                                     );
-                                    const useIconpack = tree.length
-                                        ? tree.includes(assetIconpackLocation)
+                                    const useIconpack = files.size
+                                        ? files.has(assetIconpackLocation)
                                         : true;
 
                                     if (useIconpack) {
@@ -144,7 +146,7 @@ export default function patchIcons(
                                 ].join("/"),
                             );
                         const useIconpack = assetIconpackLocation
-                            && (tree.length ? tree.includes(assetIconpackLocation) : true);
+                            && (files.size ? files.has(assetIconpackLocation) : true);
 
                         let overlayChildren: any;
                         if (

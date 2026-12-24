@@ -1,5 +1,7 @@
 import { UserStore } from "@metro/common/stores";
 import { getCurrentTheme } from "@plugins/_core/painter/themes";
+import { resolveTheme } from "@plugins/_core/painter/themes/config";
+import { useColorsPref } from "@plugins/_core/painter/themes/preferences";
 
 import { InactiveReason } from "..";
 import patchIcons from "../patches/icons";
@@ -8,11 +10,34 @@ import type { IconpackConfig,IconpackData } from "../types";
 import { state, updateState } from "./active";
 import constants from "./constants";
 import getIconpackData, { type FetchedIconpackData } from "./iconpackDataGetter";
+import { getThemeIconpack, type ThemeIcons } from "./themeIcons";
 import { cFetch } from "./util";
 
 export const patches: (() => void)[] = [];
 
+let currentRun = 0;
+
+async function initThemeIcons(icons: ThemeIcons, run: number) {
+    try {
+        const { iconpack, tree } = await getThemeIconpack(icons);
+        // Another theme or setting was picked while the list was loading
+        if (run !== currentRun) return;
+
+        state.iconpack.iconpack = iconpack;
+        state.active = true;
+        patchIcons({}, tree, { biggerStatus: false });
+    } catch {
+        if (run !== currentRun) return;
+        state.inactive.push(InactiveReason.NoIconpackFiles);
+    }
+
+    state.loading = false;
+    updateState();
+}
+
 export default async function initPlus() {
+    const run = ++currentRun;
+
     for (const x of patches) {
         x();
     }
@@ -28,6 +53,16 @@ export default async function initPlus() {
     state.patches = [];
     state.inactive = [];
     updateState();
+
+    const theme = getCurrentTheme();
+    const themeIcons = theme && resolveTheme(theme).icons;
+    if (themeIcons) {
+        if (useColorsPref.getState().iconsEnabled) return initThemeIcons(themeIcons, run);
+
+        state.loading = false;
+        updateState();
+        return;
+    }
 
     try {
         state.iconpack = {
@@ -50,6 +85,8 @@ export default async function initPlus() {
             return;
         }
     }
+
+    if (run !== currentRun) return;
 
     const selectedTheme = getCurrentTheme();
 
@@ -101,6 +138,8 @@ export default async function initPlus() {
             updateState();
             return;
         }
+
+        if (run !== currentRun) return;
 
         tree = dt.tree;
         if (dt.config) iconpackConfig = dt.config;

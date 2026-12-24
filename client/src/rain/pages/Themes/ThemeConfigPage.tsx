@@ -98,6 +98,15 @@ export default function ThemeConfigPage({ id }: { id: string; }) {
                     {theme.data.variants.map(({ name }) => <TableRadioRow key={name} label={name} value={name} />)}
                 </TableRadioGroup>}
 
+                {theme.data.icons && <TableRowGroup title={Strings.THEME_ICONS}>
+                    <TableSwitchRow
+                        label={theme.data.icons.name}
+                        subLabel={Strings.THEME_ICONS_HINT}
+                        value={config.icons !== false}
+                        onValueChange={(icons: boolean) => updateConfig({ ...config, icons })}
+                    />
+                </TableRowGroup>}
+
                 {effect && <TableRowGroup title={Strings.THEME_EFFECT_RAIN}>
                     <TableSwitchRow
                         label={Strings.THEME_EFFECT_RAIN}

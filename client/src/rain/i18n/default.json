@@ -180,6 +180,8 @@
     "THEME_EFFECT_SPEED": "Speed",
     "THEME_EFFECT_THICKNESS": "Thickness",
     "THEME_EFFECT_WIND": "Wind",
+    "THEME_ICONS": "Icons",
+    "THEME_ICONS_HINT": "Icons that are already on screen change after a restart",
     "THEME_SOURCE_PROMPT": "Choose a theme file, enter a URL, or paste the theme's JSON:",
     "SOURCE_URL_PROMPT": "Type in the source URL you want to install from:",
     "THEME_REFRESHED": "Theme refreshed successfully",

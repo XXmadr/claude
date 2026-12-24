@@ -1,4 +1,5 @@
 import patchChatBackground from "./patches/background";
+import patchChannelScreen from "./patches/channelScreen";
 import patchDefinitionAndResolver from "./patches/resolver";
 import patchStorage from "./patches/storage";
 import { ColorManifest } from "./types";
@@ -11,7 +12,8 @@ export default function initColors(manifest: ColorManifest | null) {
     const patches = [
         patchStorage(),
         patchDefinitionAndResolver(),
-        patchChatBackground()
+        patchChatBackground(),
+        patchChannelScreen()
     ];
 
     return () => patches.forEach(p => p());

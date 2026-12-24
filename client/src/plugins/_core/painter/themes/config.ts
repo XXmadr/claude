@@ -12,6 +12,8 @@ export interface ThemeConfig {
     /** Name of the variant, unset for the theme's own colors */
     variant?: string;
     effect?: EffectDefinition;
+    /** Whether to use the theme's own icons, on by default */
+    icons?: boolean;
 }
 
 interface ThemeConfigStore {
@@ -43,7 +45,7 @@ export const useThemeConfigs = create<ThemeConfigStore>()(
 export const waitForThemeConfigsHydration = () => waitForHydration(useThemeConfigs);
 
 export function isThemeConfigurable({ data }: ThemeInfo) {
-    return data.spec === 2 && Boolean(data.variants?.length || data.effect);
+    return data.spec === 2 && Boolean(data.variants?.length || data.effect || data.icons);
 }
 
 /**
@@ -60,6 +62,7 @@ export function resolveTheme(theme: ThemeInfo, config = useThemeConfigs.getState
         semanticColors: { ...data.semanticColors, ...variant?.semanticColors },
         rawColors: { ...data.rawColors, ...variant?.rawColors },
         background: variant?.background ?? data.background,
+        icons: config?.icons === false ? undefined : data.icons,
         // Only themes which have an effect can have it configured
         effect: data.effect && { ...data.effect, ...variant?.effect, ...omitBy(config?.effect ?? {}, value => value === undefined) },
     };

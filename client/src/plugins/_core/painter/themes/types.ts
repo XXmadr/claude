@@ -1,3 +1,4 @@
+import type { ThemeIcons } from "../plus/stuff/themeIcons";
 import type { EffectDefinition, RainEffectOptions } from "./effects/options";
 
 interface SemanticReference {
@@ -44,6 +45,7 @@ export interface ThemeManifest extends ThemeStyle {
     description?: string;
     authors?: Author[];
     variants?: ThemeVariant[];
+    icons?: ThemeIcons;
 }
 
 /** @internal */

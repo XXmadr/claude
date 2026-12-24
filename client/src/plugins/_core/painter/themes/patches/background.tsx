@@ -5,6 +5,7 @@ import { findByFilePathLazy } from "@metro";
 import { useColorsPref } from "@plugins/_core/painter/themes/preferences";
 import { _colorRef } from "@plugins/_core/painter/themes/updater";
 import chroma from "chroma-js";
+import { createContext, useContext } from "react";
 import { Image, ImageBackground, StyleSheet, View } from "react-native";
 
 import { useActiveEffect } from "../effects/options";
@@ -32,16 +33,16 @@ function ThemeBackground({ children }: { children: React.ReactNode; }) {
     </ImageBackground>;
 }
 
-/**
- * Draws the chat's background color itself, so the effect can go between it and the messages.
- * Used even while the effect is turned off, as swapping the wrapper would remount the chat.
- */
-function EffectBackground({ color, children }: { color: string; children: React.ReactNode; }) {
+/** Whether a screen already draws the backdrop behind the chat, see channelScreen.tsx */
+export const BackdropContext = createContext(false);
+
+/** The wallpaper and the effect, on top of the given color */
+export function Backdrop({ color }: { color: string; }) {
     const customBackground = useColorsPref(state => state.customBackground);
     const effect = useActiveEffect(state => state.effect);
     const background = customBackground === "hidden" ? undefined : _colorRef.current?.background;
 
-    return <View style={{ flex: 1, height: "100%", backgroundColor: color }}>
+    return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: color }]}>
         {background?.url && <>
             <Image
                 style={StyleSheet.absoluteFill}
@@ -49,11 +50,22 @@ function EffectBackground({ color, children }: { color: string; children: React.
                 blurRadius={typeof background.blur === "number" ? background.blur : undefined}
             />
             <View
-                pointerEvents="none"
                 style={[StyleSheet.absoluteFill, { backgroundColor: chroma(color).alpha(1 - (background.opacity ?? 1)).hex() }]}
             />
         </>}
         {effect && <RainEffect options={effect} image={background?.url} />}
+    </View>;
+}
+
+/**
+ * Draws the chat's background itself, so the effect can go between it and the messages.
+ * Used even while the effect is turned off, as swapping the wrapper would remount the chat.
+ */
+function EffectBackground({ color, children }: { color: string; children: React.ReactNode; }) {
+    const hasBackdrop = useContext(BackdropContext);
+
+    return <View style={{ flex: 1, height: "100%" }}>
+        {!hasBackdrop && <Backdrop color={color} />}
         {children}
     </View>;
 }
