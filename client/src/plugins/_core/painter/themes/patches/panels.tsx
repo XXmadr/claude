@@ -1,0 +1,187 @@
+import { after } from "@api/patcher";
+import { findInReactTree } from "@lib/utils";
+import { logger } from "@lib/utils/logger";
+import { findByFilePathLazy, findByProps } from "@metro";
+import { NavigationNative } from "@metro/common";
+import chroma from "chroma-js";
+import { createContext, useContext } from "react";
+import { StyleSheet, View } from "react-native";
+
+import Glass from "../effects/Glass";
+import { useActiveEffect } from "../effects/options";
+import { _colorRef } from "../updater";
+import { Backdrop } from "./background";
+
+const TabsPanel = findByFilePathLazy("modules/main_tabs_v2/native/panels/MainTabsNavigatorPanel.tsx", true);
+const MainChannels = findByFilePathLazy("components_native/MainChannels.tsx", true);
+const ListPanel = findByFilePathLazy("modules/channel_list_v2/native/components/ChannelListPanelBackdrop.tsx");
+const GuildHeader = findByFilePathLazy("modules/channel_list_v2/native/RedesignGuildHeader.tsx", true);
+const FloatingShade = findByFilePathLazy("modules/main_tabs_v2/native/you_bar/YouBarFloatingShade.tsx", true);
+const ChannelDetails = findByFilePathLazy("modules/main_tabs_v2/native/sidebar/details/ChannelDetails.tsx", true);
+
+/** How much of the panel's color is left on top of the wallpaper */
+const PANEL_VEIL = 0.42;
+/** Channels scroll below the server's name, so this can't be as clear as the rest */
+const GUILD_HEADER_VEIL = 0.86;
+/** How much is left of the solid fade behind the bar at the bottom */
+const SHADE_OPACITY = 0.45;
+
+const TRANSPARENT = { backgroundColor: "transparent" };
+
+/** Whether a chat is open on top of the tabs */
+const TabsCoveredContext = createContext(false);
+
+const hasEffect = () => Boolean(_colorRef.current?.effect);
+const getBackground = (element: any) => StyleSheet.flatten(element?.props?.style)?.backgroundColor;
+
+/** An experiment of Discord which puts an opaque layer between the server list and the panel next to it */
+function hasHomeDrawer(): boolean {
+    try {
+        return findByProps("MobileHomeDrawerExperiment")
+            .MobileHomeDrawerExperiment.getConfig({ location: "gesture" }).enableHome === true;
+    } catch {
+        return false;
+    }
+}
+
+function useIsTabActive() {
+    const isFocused = NavigationNative.useIsFocused();
+    const isCovered = useContext(TabsCoveredContext);
+    return isFocused && !isCovered;
+}
+
+/** Behind both the server list and the panel next to it, so that the wallpaper continues from one to the other */
+function TabsBackdrop() {
+    const active = useIsTabActive();
+    // This is only rendered once by Discord, so it has to notice by itself when the theme changes
+    const effect = useActiveEffect(state => state.effect);
+    if (!effect) return null;
+
+    return <Backdrop
+        color={_colorRef.current?.semantic.BACKGROUND_BASE_LOWEST?.value ?? "#000000"}
+        active={active && !hasHomeDrawer()}
+    />;
+}
+
+function HomeDrawerBackdrop({ color }: { color: string; }) {
+    return <Backdrop color={color} active={useIsTabActive()} />;
+}
+
+function PanelGlass({ color }: { color: string; }) {
+    return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {hasHomeDrawer() && <HomeDrawerBackdrop color={color} />}
+        <Glass color={color} veil={PANEL_VEIL} shine={0.4} edge={false} />
+    </View>;
+}
+
+function patchTabsPanel() {
+    return after("type", TabsPanel, (_, ret) => {
+        const tabs = findInReactTree(ret, x => x?.props?.style
+            && "accessibilityElementsHidden" in x.props
+            && "importantForAccessibility" in x.props);
+        if (!tabs) return;
+
+        // Even without an effect, as adding this later would remount all tabs
+        tabs.props.children = <TabsCoveredContext.Provider value={tabs.props.accessibilityElementsHidden === true}>
+            {tabs.props.children}
+        </TabsCoveredContext.Provider>;
+    });
+}
+
+function patchMainChannels() {
+    return after("type", MainChannels, (_, ret) => <>
+        <TabsBackdrop />
+        {ret}
+    </>);
+}
+
+/** The panel that has either the channels or the direct messages */
+function patchListPanel() {
+    return after("default", ListPanel, (_, ret) => {
+        const children = ret?.props?.children;
+        if (!hasEffect() || !Array.isArray(children)) return;
+
+        const tint = children.findIndex(getBackground);
+        if (tint === -1) return;
+        children[tint] = <PanelGlass color={getBackground(children[tint])} />;
+    });
+}
+
+/** The header isn't exported, so its output can only be changed by calling it as a part of this component */
+function GlassGuildHeader({ render, headerProps }: { render: (props: any) => any; headerProps: any; }) {
+    const ret = render(headerProps);
+
+    const bar = findInReactTree(ret, getBackground);
+    if (!bar) return ret;
+
+    const color = getBackground(bar);
+    bar.props.style = [bar.props.style, TRANSPARENT];
+    bar.props.children = <>
+        <Glass color={color} veil={GUILD_HEADER_VEIL} shine={0.4} />
+        {bar.props.children}
+    </>;
+    return ret;
+}
+
+function patchGuildHeader() {
+    return after("type", GuildHeader, (_, ret) => {
+        const children = ret?.props?.children;
+        if (!hasEffect() || !Array.isArray(children)) return;
+
+        // The first one is the banner
+        const header = children[1];
+        if (typeof header?.type !== "function" || !("scrollPosition" in header.props)) return;
+        children[1] = <GlassGuildHeader render={header.type} headerProps={header.props} />;
+    });
+}
+
+function patchFloatingShade() {
+    return after("type", FloatingShade, (_, ret) => {
+        const children = ret?.props?.children;
+        if (!hasEffect() || !Array.isArray(children)) return;
+
+        // The first one is invisible, and only blocks touches
+        for (const child of children.slice(1)) {
+            if (child?.props?.style) child.props.style = [child.props.style, { opacity: SHADE_OPACITY }];
+        }
+    });
+}
+
+/** The channel's details and members. This slides over the chat, so it needs a background of its own. */
+function patchChannelDetails() {
+    return after("type", ChannelDetails, ([props], ret) => {
+        if (!hasEffect()) return;
+
+        const container = findInReactTree(ret, x => x?.props && "accessibilityViewIsModal" in x.props && getBackground(x));
+        if (!container) return;
+
+        // Its own color is the one of menus, which can be translucent and is lighter than other panels
+        const color = _colorRef.current?.semantic.BACKGROUND_BASE_LOW?.value ?? chroma(getBackground(container)).alpha(1).hex();
+        container.props.style = [container.props.style, TRANSPARENT];
+        container.props.children = <>
+            <Backdrop color={color} active={props?.isShowing !== false} />
+            <Glass color={color} veil={PANEL_VEIL} shine={0.4} edge={false} />
+            {container.props.children}
+        </>;
+    });
+}
+
+export default function patchPanels() {
+    // Separate, as each of these can be missing on some versions of Discord
+    const patches = [
+        patchTabsPanel,
+        patchMainChannels,
+        patchListPanel,
+        patchGuildHeader,
+        patchFloatingShade,
+        patchChannelDetails,
+    ].map(patch => {
+        try {
+            return patch();
+        } catch (e) {
+            logger.error("Failed to patch the panels.", e);
+            return () => { };
+        }
+    });
+    return () => patches.forEach(x => x());
+}

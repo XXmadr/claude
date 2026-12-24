@@ -326,7 +326,7 @@ export async function installThemeFromInput(input: string) {
 export async function configureTheme(id: string, config: ThemeConfig) {
     const { configs, setConfig } = useThemeConfigs.getState();
     const variantChanged = configs[id]?.variant !== config.variant;
-    const iconsChanged = (configs[id]?.icons ?? true) !== (config.icons ?? true);
+    const iconsChanged = (configs[id]?.icons ?? false) !== (config.icons ?? false);
     setConfig(id, config);
 
     const theme = useThemes.getState().themes[id];

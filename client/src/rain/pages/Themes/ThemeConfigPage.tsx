@@ -102,7 +102,7 @@ export default function ThemeConfigPage({ id }: { id: string; }) {
                     <TableSwitchRow
                         label={theme.data.icons.name}
                         subLabel={Strings.THEME_ICONS_HINT}
-                        value={config.icons !== false}
+                        value={config.icons === true}
                         onValueChange={(icons: boolean) => updateConfig({ ...config, icons })}
                     />
                 </TableRowGroup>}

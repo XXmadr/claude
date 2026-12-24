@@ -2163,6 +2163,9 @@
     {
       "name": "Glass",
       "semanticColors": {
+        "APP_FRAME_BORDER": [
+          "#ffffff33"
+        ],
         "BACKGROUND_ACCENT": [
           "#364b6e"
         ],
@@ -2272,7 +2275,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -2287,7 +2290,7 @@
           "#ffffff33"
         ],
         "CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -2296,7 +2299,7 @@
           "#ffffff4d"
         ],
         "CHAT_INPUT_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND": [
           "#2f6fa8"
@@ -2305,7 +2308,7 @@
           "#2f6fa8"
         ],
         "CONTROL_ICON_ONLY_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CONTROL_PRIMARY_BACKGROUND_ACTIVE": [
           "#214f79"
@@ -2365,19 +2368,19 @@
           "#8fd3ff"
         ],
         "ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_INTERACTIVE": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_MUTED": [
           "#5d7089"
         ],
         "ICON_STRONG": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_SUBTLE": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -2410,13 +2413,13 @@
           "#c0e6ff"
         ],
         "INTERACTIVE_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "INTERACTIVE_MUTED": [
           "#5d7089"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "KEYBOARD": [
           "#0a1220"
@@ -2485,7 +2488,7 @@
           "#ffffff4d"
         ],
         "MOBILE_HEADER_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "MOBILE_KEYBOARD_GAP_BACKGROUND": [
           "#00000000"
@@ -2596,7 +2599,7 @@
           "#ffffff2e"
         ],
         "TABLEROW_ICON_COLOR_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "TEXT_BRAND": [
           "#8fd3ff"
@@ -2765,6 +2768,9 @@
     {
       "name": "Black Glass",
       "semanticColors": {
+        "APP_FRAME_BORDER": [
+          "#ffffff33"
+        ],
         "BACKGROUND_ACCENT": [
           "#3a3f48"
         ],
@@ -2874,7 +2880,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -2889,7 +2895,7 @@
           "#ffffff33"
         ],
         "CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -2898,7 +2904,7 @@
           "#ffffff4d"
         ],
         "CHAT_INPUT_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND": [
           "#2f6791"
@@ -2907,7 +2913,7 @@
           "#2f6791"
         ],
         "CONTROL_ICON_ONLY_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CONTROL_PRIMARY_BACKGROUND_ACTIVE": [
           "#214c6d"
@@ -2967,19 +2973,19 @@
           "#a8d8ff"
         ],
         "ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_INTERACTIVE": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_MUTED": [
           "#5b636e"
         ],
         "ICON_STRONG": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_SUBTLE": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -3012,13 +3018,13 @@
           "#d6edff"
         ],
         "INTERACTIVE_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "INTERACTIVE_MUTED": [
           "#5b636e"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "KEYBOARD": [
           "#000000"
@@ -3087,7 +3093,7 @@
           "#ffffff4d"
         ],
         "MOBILE_HEADER_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "MOBILE_KEYBOARD_GAP_BACKGROUND": [
           "#00000000"
@@ -3198,7 +3204,7 @@
           "#ffffff2e"
         ],
         "TABLEROW_ICON_COLOR_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "TEXT_BRAND": [
           "#a8d8ff"
@@ -3363,6 +3369,9 @@
     {
       "name": "Red City",
       "semanticColors": {
+        "APP_FRAME_BORDER": [
+          "#ffffff33"
+        ],
         "BACKGROUND_ACCENT": [
           "#541c21"
         ],
@@ -3472,7 +3481,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -3487,7 +3496,7 @@
           "#ffffff33"
         ],
         "CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -3496,7 +3505,7 @@
           "#ffffff4d"
         ],
         "CHAT_INPUT_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND": [
           "#a3222a"
@@ -3505,7 +3514,7 @@
           "#a3222a"
         ],
         "CONTROL_ICON_ONLY_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CONTROL_PRIMARY_BACKGROUND_ACTIVE": [
           "#74161c"
@@ -3565,19 +3574,19 @@
           "#ffb3ae"
         ],
         "ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_INTERACTIVE": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_MUTED": [
           "#7a5557"
         ],
         "ICON_STRONG": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_SUBTLE": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -3610,13 +3619,13 @@
           "#ffd2cf"
         ],
         "INTERACTIVE_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "INTERACTIVE_MUTED": [
           "#7a5557"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "KEYBOARD": [
           "#050001"
@@ -3685,7 +3694,7 @@
           "#ffffff4d"
         ],
         "MOBILE_HEADER_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "MOBILE_KEYBOARD_GAP_BACKGROUND": [
           "#00000000"
@@ -3796,7 +3805,7 @@
           "#ffffff2e"
         ],
         "TABLEROW_ICON_COLOR_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "TEXT_BRAND": [
           "#ffb3ae"
@@ -3962,6 +3971,9 @@
     {
       "name": "Red Mist",
       "semanticColors": {
+        "APP_FRAME_BORDER": [
+          "#ffffff33"
+        ],
         "BACKGROUND_ACCENT": [
           "#541c21"
         ],
@@ -4071,7 +4083,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -4086,7 +4098,7 @@
           "#ffffff33"
         ],
         "CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -4095,7 +4107,7 @@
           "#ffffff4d"
         ],
         "CHAT_INPUT_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND": [
           "#a3222a"
@@ -4104,7 +4116,7 @@
           "#a3222a"
         ],
         "CONTROL_ICON_ONLY_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CONTROL_PRIMARY_BACKGROUND_ACTIVE": [
           "#74161c"
@@ -4164,19 +4176,19 @@
           "#ffb3ae"
         ],
         "ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_INTERACTIVE": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_MUTED": [
           "#7a5557"
         ],
         "ICON_STRONG": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_SUBTLE": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -4209,13 +4221,13 @@
           "#ffd2cf"
         ],
         "INTERACTIVE_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "INTERACTIVE_MUTED": [
           "#7a5557"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "KEYBOARD": [
           "#050001"
@@ -4284,7 +4296,7 @@
           "#ffffff4d"
         ],
         "MOBILE_HEADER_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "MOBILE_KEYBOARD_GAP_BACKGROUND": [
           "#00000000"
@@ -4395,7 +4407,7 @@
           "#ffffff2e"
         ],
         "TABLEROW_ICON_COLOR_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "TEXT_BRAND": [
           "#ffb3ae"
@@ -4562,6 +4574,9 @@
     {
       "name": "Red Harbor",
       "semanticColors": {
+        "APP_FRAME_BORDER": [
+          "#ffffff33"
+        ],
         "BACKGROUND_ACCENT": [
           "#541c21"
         ],
@@ -4671,7 +4686,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -4686,7 +4701,7 @@
           "#ffffff33"
         ],
         "CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -4695,7 +4710,7 @@
           "#ffffff4d"
         ],
         "CHAT_INPUT_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND": [
           "#a3222a"
@@ -4704,7 +4719,7 @@
           "#a3222a"
         ],
         "CONTROL_ICON_ONLY_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CONTROL_PRIMARY_BACKGROUND_ACTIVE": [
           "#74161c"
@@ -4764,19 +4779,19 @@
           "#ffb3ae"
         ],
         "ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_INTERACTIVE": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_MUTED": [
           "#7a5557"
         ],
         "ICON_STRONG": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_SUBTLE": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -4809,13 +4824,13 @@
           "#ffd2cf"
         ],
         "INTERACTIVE_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "INTERACTIVE_MUTED": [
           "#7a5557"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "KEYBOARD": [
           "#050001"
@@ -4884,7 +4899,7 @@
           "#ffffff4d"
         ],
         "MOBILE_HEADER_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "MOBILE_KEYBOARD_GAP_BACKGROUND": [
           "#00000000"
@@ -4995,7 +5010,7 @@
           "#ffffff2e"
         ],
         "TABLEROW_ICON_COLOR_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "TEXT_BRAND": [
           "#ffb3ae"
@@ -5164,6 +5179,9 @@
     {
       "name": "Red Drip",
       "semanticColors": {
+        "APP_FRAME_BORDER": [
+          "#ffffff33"
+        ],
         "BACKGROUND_ACCENT": [
           "#541c21"
         ],
@@ -5273,7 +5291,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -5288,7 +5306,7 @@
           "#ffffff33"
         ],
         "CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -5297,7 +5315,7 @@
           "#ffffff4d"
         ],
         "CHAT_INPUT_ICON_DEFAULT_TINT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND": [
           "#a3222a"
@@ -5306,7 +5324,7 @@
           "#a3222a"
         ],
         "CONTROL_ICON_ONLY_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "CONTROL_PRIMARY_BACKGROUND_ACTIVE": [
           "#74161c"
@@ -5366,19 +5384,19 @@
           "#ffb3ae"
         ],
         "ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_INTERACTIVE": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_MUTED": [
           "#7a5557"
         ],
         "ICON_STRONG": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "ICON_SUBTLE": [
-          "#ffffffd9"
+          "#ffffffb3"
         ],
         "INPUT_BACKGROUND": [
           "#ffffff1a"
@@ -5411,13 +5429,13 @@
           "#ffd2cf"
         ],
         "INTERACTIVE_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "INTERACTIVE_MUTED": [
           "#7a5557"
         ],
         "INTERACTIVE_NORMAL": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "KEYBOARD": [
           "#050001"
@@ -5486,7 +5504,7 @@
           "#ffffff4d"
         ],
         "MOBILE_HEADER_ICON_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "MOBILE_KEYBOARD_GAP_BACKGROUND": [
           "#00000000"
@@ -5597,7 +5615,7 @@
           "#ffffff2e"
         ],
         "TABLEROW_ICON_COLOR_DEFAULT": [
-          "#ffffff"
+          "#ffffffe0"
         ],
         "TEXT_BRAND": [
           "#ffb3ae"

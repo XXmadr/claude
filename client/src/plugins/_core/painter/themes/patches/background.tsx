@@ -36,8 +36,8 @@ function ThemeBackground({ children }: { children: React.ReactNode; }) {
 /** Whether a screen already draws the backdrop behind the chat, see channelScreen.tsx */
 export const BackdropContext = createContext(false);
 
-/** The wallpaper and the effect, on top of the given color */
-export function Backdrop({ color }: { color: string; }) {
+/** The wallpaper and the effect, on top of the given color. The effect isn't drawn while inactive. */
+export function Backdrop({ color, active = true }: { color: string; active?: boolean; }) {
     const customBackground = useColorsPref(state => state.customBackground);
     const effect = useActiveEffect(state => state.effect);
     const background = customBackground === "hidden" ? undefined : _colorRef.current?.background;
@@ -53,7 +53,7 @@ export function Backdrop({ color }: { color: string; }) {
                 style={[StyleSheet.absoluteFill, { backgroundColor: chroma(color).alpha(1 - (background.opacity ?? 1)).hex() }]}
             />
         </>}
-        {effect && <RainEffect options={effect} image={background?.url} />}
+        {effect && active && <RainEffect options={effect} image={background?.url} />}
     </View>;
 }
 

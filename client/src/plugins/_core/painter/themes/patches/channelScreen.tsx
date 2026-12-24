@@ -1,11 +1,11 @@
 import { after } from "@api/patcher";
 import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
-import { findByFilePathLazy, findByPropsLazy } from "@metro";
-import { useState } from "react";
+import { findByFilePathLazy, findByProps, findByPropsLazy } from "@metro";
+import { createContext, useContext, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-import HeaderGlass from "../effects/HeaderGlass";
+import Glass from "../effects/Glass";
 import { _colorRef } from "../updater";
 import { Backdrop, BackdropContext } from "./background";
 
@@ -16,6 +16,9 @@ const ScrimGradient = findByPropsLazy("ChatInputScrimGradient");
 const SCRIM_OPACITY = 0.45;
 
 const TRANSPARENT = { backgroundColor: "transparent" };
+
+const NoPanelContext = createContext<{ isPanelActive?: boolean; } | undefined>(undefined);
+let PanelContext: typeof NoPanelContext | undefined;
 
 type Size = { width: number; height: number; };
 
@@ -34,10 +37,18 @@ function GlassHeader({ render, headerProps, color, size }: {
 
     bar.props.style = [bar.props.style, TRANSPARENT];
     bar.props.children = <>
-        <HeaderGlass color={color} size={size} />
+        <Glass color={color} size={size} />
         {bar.props.children}
     </>;
     return ret;
+}
+
+/** The effect stops while the member list covers the chat, as that has its own */
+function ChatBackdrop({ color }: { color: string; }) {
+    PanelContext ??= findByProps("SwipeForMemberListContext")?.SwipeForMemberListContext ?? NoPanelContext;
+    const isCovered = useContext(PanelContext!)?.isPanelActive === true;
+
+    return <Backdrop color={color} active={!isCovered} />;
 }
 
 /** Draws a single background behind both the header and the chat, so that it continues from one to the other */
@@ -50,7 +61,7 @@ function GlassScreen({ header, content, color }: { header: any; content: React.R
             style={StyleSheet.absoluteFill}
             onLayout={({ nativeEvent: { layout } }) => setSize({ width: layout.width, height: layout.height })}
         >
-            <Backdrop color={color} />
+            <ChatBackdrop color={color} />
         </View>
         <GlassHeader render={header.type} headerProps={header.props} color={color} size={size} />
         {content}
