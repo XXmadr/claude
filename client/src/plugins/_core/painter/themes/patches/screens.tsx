@@ -1,29 +1,33 @@
 import { after } from "@api/patcher";
 import { findInReactTree } from "@lib/utils";
 import { logger } from "@lib/utils/logger";
-import { findByFilePathLazy } from "@metro";
-import { createContext, ReactNode, useContext } from "react";
+import { findByFilePathLazy, findByProps } from "@metro";
+import { NavigationNative } from "@metro/common";
+import { createContext, ReactNode, useContext, useLayoutEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
+import Glass from "../effects/Glass";
+import { _colorRef } from "../updater";
 import { getBackground, GlassBackground, hasEffect, TRANSPARENT, useIsTabActive } from "./panels";
 
 const NATIVE = "modules/main_tabs_v2/native/";
 
 const Notifications = findByFilePathLazy(`${NATIVE}tabs/notifications/Notifications.tsx`);
 
+/** Files of the screens, with their names in the navigator */
 const FRIEND_SCREENS = [
-    "FriendsScreen",
-    "AddFriendsScreen",
-    "AddFriendScreen",
-    "UsernameSearchScreen",
-    "SuggestedFriendsScreen",
-    "FriendRequestsScreen",
-    "FriendRequestsSettingsScreen",
-    "SpamRequestsScreen",
-    "IgnoredUserRequestsScreen",
-    "NewMessageScreen",
-    "NewGroupDMScreen",
-].map(name => findByFilePathLazy(`${NATIVE}friends/screens/${name}.tsx`));
+    ["root", "FriendsScreen"],
+    ["add-friends", "AddFriendsScreen"],
+    ["add-friend", "AddFriendScreen"],
+    ["username-search", "UsernameSearchScreen"],
+    ["suggested-friends", "SuggestedFriendsScreen"],
+    ["requests", "FriendRequestsScreen"],
+    ["requests-settings", "FriendRequestsSettingsScreen"],
+    ["spam-requests", "SpamRequestsScreen"],
+    ["ignored-user-requests", "IgnoredUserRequestsScreen"],
+    ["new-message", "NewMessageScreen"],
+    ["gdm", "NewGroupDMScreen"],
+].map(([route, name]) => [route, findByFilePathLazy(`${NATIVE}friends/screens/${name}.tsx`)] as const);
 
 // These are used by menus as well, where they have to stay as they are
 const LISTS = [
@@ -34,6 +38,9 @@ const LISTS = [
 ] as const;
 
 const GlassScreenContext = createContext(false);
+
+const NoHeightContext = createContext<number | undefined>(undefined);
+let HeaderHeightContext: typeof NoHeightContext | undefined;
 
 /** Removes the backgrounds of a screen, but not the ones of round things on it, like buttons */
 function clearBackgrounds(node: any) {
@@ -47,12 +54,45 @@ function clearBackgrounds(node: any) {
     clearBackgrounds(node.props.children);
 }
 
-function GlassScreen({ children }: { children: ReactNode; }) {
+/** Height of the native title bar above this screen, or 0 if it shouldn't be changed */
+function useTitleHeight(route: string) {
+    HeaderHeightContext ??= findByProps("HeaderHeightContext")?.HeaderHeightContext ?? NoHeightContext;
+    const height = useContext(HeaderHeightContext!) ?? 0;
+    // Android can report 0 once the bar is transparent
+    const [highest, setHighest] = useState(height);
+    if (height > highest) setHighest(height);
+
+    // Other navigators could have their own kind of title bar
+    return NavigationNative.useRoute()?.name === route ? Math.max(height, highest) : 0;
+}
+
+function GlassScreen({ route, children }: { route: string; children: ReactNode; }) {
     const active = useIsTabActive();
+    const navigation = NavigationNative.useNavigation();
+    const titleHeight = useTitleHeight(route);
+    const hasTitle = titleHeight > 0;
+    const [size, setSize] = useState<{ width: number; height: number; } | null>(null);
+
+    // Done here instead of in the navigator, so that the bar is only transparent if there is space left for it
+    useLayoutEffect(() => {
+        if (!hasTitle) return;
+        const setTransparent = (headerTransparent: boolean) => navigation.setOptions({
+            headerTransparent,
+            headerStyle: TRANSPARENT,
+        });
+        setTransparent(true);
+        return () => setTransparent(false);
+    }, [navigation, hasTitle]);
 
     return <GlassScreenContext.Provider value={true}>
-        <View style={{ flex: 1 }}>
+        <View
+            style={{ flex: 1, paddingTop: titleHeight }}
+            onLayout={({ nativeEvent: { layout } }) => setSize({ width: layout.width, height: layout.height })}
+        >
             <GlassBackground active={active} />
+            {hasTitle && <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: titleHeight }}>
+                <Glass color={_colorRef.current?.semantic.BACKGROUND_BASE_LOW?.value ?? "#000000"} size={size} />
+            </View>}
             {children}
         </View>
     </GlassScreenContext.Provider>;
@@ -96,12 +136,12 @@ function patchNotificationsModal() {
     });
 }
 
-const patchFriendScreen = (screen: any) => () => after("default", screen, (_, ret) => {
+const patchFriendScreen = (route: string, screen: any) => () => after("default", screen, (_, ret) => {
     // Some screens close themselves instead of being empty
     if (!hasEffect() || !ret) return;
 
     clearBackgrounds(ret);
-    return <GlassScreen>{ret}</GlassScreen>;
+    return <GlassScreen route={route}>{ret}</GlassScreen>;
 });
 
 const patchList = (name: string, list: any) => () => after(name, list, (_, ret) => {
@@ -114,7 +154,7 @@ export default function patchScreens() {
     const patches = [
         patchNotifications,
         patchNotificationsModal,
-        ...FRIEND_SCREENS.map(patchFriendScreen),
+        ...FRIEND_SCREENS.map(([route, screen]) => patchFriendScreen(route, screen)),
         ...LISTS.map(([name, list]) => patchList(name, list)),
     ].map(patch => {
         try {
