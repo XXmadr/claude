@@ -53,7 +53,7 @@ function EffectBackground({ color, children }: { color: string; children: React.
                 style={[StyleSheet.absoluteFill, { backgroundColor: chroma(color).alpha(1 - (background.opacity ?? 1)).hex() }]}
             />
         </>}
-        {effect && <RainEffect options={effect} />}
+        {effect && <RainEffect options={effect} image={background?.url} />}
         {children}
     </View>;
 }

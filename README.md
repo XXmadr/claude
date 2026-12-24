@@ -1,6 +1,6 @@
 # Rain custom settings
 
-A modified version of [Rain](https://codeberg.org/raincord/rain), a Discord client mod for mobile. It lets you install themes from a file or by pasting them, not just from a link. Themes can also have several colour variants and animated rain behind the chat.
+A modified version of [Rain](https://codeberg.org/raincord/rain), a Discord client mod for mobile. It lets you install themes from a file or by pasting them, not just from a link. Themes can also have several colour variants and animated rain, water drops and wind behind the chat.
 
 This is an unofficial version and isn't made by the Rain team.
 
@@ -18,7 +18,7 @@ You need Rain installed on your phone first.
 
 ## Adding a theme
 
-1. Download a theme, such as [Rainfall](themes/rainfall.json), a rainy night theme with six colour variants, including a see-through glass one.
+1. Download a theme, such as [Rainfall](themes/rainfall.json), a rainy night theme with seven looks, including two see-through glass ones.
 2. In Rain, open **Themes** and tap **+**.
 3. Tap **Choose file** and pick the theme, or paste its contents.
 4. Select the theme in the list.

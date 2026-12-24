@@ -12,14 +12,14 @@ PALETTES = {
         "text": ["#d3dfe8", "#edf4f9", "#b3c5d3", "#8ba1b3", "#4a6073"],
         "accent": ["#7cc4e8", "#a5d8f0", "#2b6f94", "#25617f", "#1f526c"],
         "mention": ["#17313f", "#1c3b4c"],
-        "effect": {"color": "#a5d8f0"},
+        "effect": {"color": "#a5d8f0", "droplets": 35},
     },
     "Storm": {
         "bg": ["#101014", "#16161b", "#1e1e25", "#282831", "#34343f", "#444452"],
         "text": ["#dcdce4", "#f4f4f8", "#c0c0cc", "#a0a0b0", "#5c5c6c"],
         "accent": ["#b7a6f5", "#d2c7fb", "#6650b8", "#5944a4", "#4b398c"],
         "mention": ["#2a2540", "#332d4e"],
-        "effect": {"color": "#c9c6dc", "amount": 120, "speed": 115, "length": 46, "slant": 12},
+        "effect": {"color": "#c9c6dc", "amount": 120, "speed": 115, "length": 46, "slant": 10, "wind": 85},
     },
     "Neon": {
         "bg": ["#0a0714", "#100b1e", "#181029", "#221738", "#2f204b", "#402c63"],
@@ -33,7 +33,7 @@ PALETTES = {
         "text": ["#d6e5da", "#eff8f1", "#b7ccbd", "#8fa997", "#4d6655"],
         "accent": ["#86d9a0", "#b0eac1", "#2f7549", "#28653f", "#215535"],
         "mention": ["#1a3625", "#20422d"],
-        "effect": {"color": "#b0eac1", "amount": 55, "speed": 80, "slant": 3},
+        "effect": {"color": "#b0eac1", "amount": 55, "speed": 80, "slant": 3, "wind": 25},
     },
     "Abyss": {
         "bg": ["#000000", "#000000", "#0b0f13", "#141a20", "#1e272f", "#2b3843"],
@@ -47,21 +47,31 @@ PALETTES = {
         "text": ["#e6edf6", "#ffffff", "#d2dde9", "#c0cede", "#5d7089"],
         "accent": ["#8fd3ff", "#c0e6ff", "#2f6fa8", "#285f91", "#214f79"],
         "mention": ["#8fd3ff2e", "#8fd3ff3d"],
-        "effect": {"color": "#d8efff", "amount": 65, "opacity": 40},
+        "effect": {"color": "#d8efff", "amount": 40, "opacity": 35, "droplets": 70},
         "background": {"url": ASSETS + "glass.jpg", "alpha": 0.4},
-        "glass": True,
+        "glass": "#152238e0",
+    },
+    "Black Glass": {
+        "bg": ["#000000", "#000000", "#0c0d10", "#16181c", "#22252b", "#3a3f48"],
+        "text": ["#e8ecf1", "#ffffff", "#ced5de", "#a9b2be", "#5b636e"],
+        "accent": ["#a8d8ff", "#d6edff", "#2f6791", "#285a80", "#214c6d"],
+        "mention": ["#a8d8ff24", "#a8d8ff33"],
+        "effect": {"color": "#e4f2ff", "amount": 40, "opacity": 40, "droplets": 80, "dropletSize": 110, "wind": 55},
+        "glass": "#14161ae6",
     },
 }
 
-# Translucent white, so surfaces take on whatever is behind them. Menus and popups only
-# get slightly translucent, as their content would be unreadable without a real blur.
+# Set by "glass", which is the color of menus and popups. Translucent white, so surfaces take on whatever is behind them. Menus and popups
+# are only slightly translucent, as their content would be unreadable without a real blur.
 GLASS = {
     "#ffffff14": "BACKGROUND_MESSAGE_HOVER BACKGROUND_MODIFIER_HOVER BACKGROUND_MODIFIER_ACCENT",
     "#ffffff1a": "CARD_BACKGROUND_DEFAULT CARD_PRIMARY_BG CARD_SECONDARY_BG CHANNELTEXTAREA_BACKGROUND CHAT_INPUT_BACKGROUND INPUT_BACKGROUND BACKGROUND_MODIFIER_ACTIVE",
     "#ffffff24": "REDESIGN_BUTTON_SECONDARY_BACKGROUND BACKGROUND_MODIFIER_SELECTED",
     "#ffffff33": "REDESIGN_BUTTON_SECONDARY_BACKGROUND_HOVER REDESIGN_BUTTON_SECONDARY_BACKGROUND_ACTIVE BORDER_MUTED BORDER_SUBTLE",
-    "#152238e0": "BACKGROUND_FLOATING BACKGROUND_NESTED_FLOATING POPUP_BG POPOUT_GREY",
     "#ffffff4d": "BORDER_STRONG CHAT_INPUT_BORDER INPUT_BORDER REDESIGN_BUTTON_SECONDARY_BORDER",
+    # Icons look like frosted glass
+    "#ffffffc4": "ICON_DEFAULT ICON_INTERACTIVE INTERACTIVE_NORMAL",
+    "#ffffff99": "CHANNEL_ICON",
 }
 
 
@@ -139,6 +149,7 @@ def colors(palette):
     if palette.get("glass"):
         for color, keys in GLASS.items():
             s(color, keys)
+        s(palette["glass"], "BACKGROUND_FLOATING BACKGROUND_NESTED_FLOATING POPUP_BG POPOUT_GREY")
 
     return {"semanticColors": {key: [g[key]] for key in sorted(g)}, "rawColors": raw}
 

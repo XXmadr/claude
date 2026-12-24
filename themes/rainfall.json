@@ -336,7 +336,8 @@
   },
   "effect": {
     "type": "rain",
-    "color": "#a5d8f0"
+    "color": "#a5d8f0",
+    "droplets": 35
   },
   "variants": [
     {
@@ -636,7 +637,8 @@
         "amount": 120,
         "speed": 115,
         "length": 46,
-        "slant": 12
+        "slant": 10,
+        "wind": 85
       }
     },
     {
@@ -1234,7 +1236,8 @@
         "color": "#b0eac1",
         "amount": 55,
         "speed": 80,
-        "slant": 3
+        "slant": 3,
+        "wind": 25
       }
     },
     {
@@ -1512,7 +1515,7 @@
           "#ffffff1a"
         ],
         "CHANNEL_ICON": [
-          "#c0cede"
+          "#ffffff99"
         ],
         "CHANNEL_ICON_ACTIVE": [
           "#ffffff"
@@ -1560,10 +1563,10 @@
           "#ffffff"
         ],
         "ICON_DEFAULT": [
-          "#d2dde9"
+          "#ffffffc4"
         ],
         "ICON_INTERACTIVE": [
-          "#d2dde9"
+          "#ffffffc4"
         ],
         "ICON_MUTED": [
           "#5d7089"
@@ -1587,7 +1590,7 @@
           "#5d7089"
         ],
         "INTERACTIVE_NORMAL": [
-          "#d2dde9"
+          "#ffffffc4"
         ],
         "KEYBOARD": [
           "#0a1220"
@@ -1712,12 +1715,314 @@
       },
       "effect": {
         "color": "#d8efff",
-        "amount": 65,
-        "opacity": 40
+        "amount": 40,
+        "opacity": 35,
+        "droplets": 70
       },
       "background": {
         "url": "https://raw.githubusercontent.com/XXmadr/rain-custom-settings/main/themes/assets/glass.jpg",
         "alpha": 0.4
+      }
+    },
+    {
+      "name": "Black Glass",
+      "semanticColors": {
+        "BACKGROUND_ACCENT": [
+          "#3a3f48"
+        ],
+        "BACKGROUND_BASE_HIGH": [
+          "#16181c"
+        ],
+        "BACKGROUND_BASE_LOW": [
+          "#000000"
+        ],
+        "BACKGROUND_BASE_LOWEST": [
+          "#000000"
+        ],
+        "BACKGROUND_BASE_MID": [
+          "#0c0d10"
+        ],
+        "BACKGROUND_FLOATING": [
+          "#14161ae6"
+        ],
+        "BACKGROUND_MENTIONED": [
+          "#a8d8ff24"
+        ],
+        "BACKGROUND_MENTIONED_HOVER": [
+          "#a8d8ff33"
+        ],
+        "BACKGROUND_MESSAGE_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MOBILE_PRIMARY": [
+          "#000000"
+        ],
+        "BACKGROUND_MOBILE_SECONDARY": [
+          "#000000"
+        ],
+        "BACKGROUND_MODIFIER_ACCENT": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_ACTIVE": [
+          "#ffffff1a"
+        ],
+        "BACKGROUND_MODIFIER_HOVER": [
+          "#ffffff14"
+        ],
+        "BACKGROUND_MODIFIER_SELECTED": [
+          "#ffffff24"
+        ],
+        "BACKGROUND_NESTED_FLOATING": [
+          "#14161ae6"
+        ],
+        "BACKGROUND_PRIMARY": [
+          "#000000"
+        ],
+        "BACKGROUND_SECONDARY": [
+          "#000000"
+        ],
+        "BACKGROUND_SECONDARY_ALT": [
+          "#0c0d10"
+        ],
+        "BACKGROUND_SURFACE_HIGH": [
+          "#0c0d10"
+        ],
+        "BACKGROUND_SURFACE_HIGHEST": [
+          "#16181c"
+        ],
+        "BACKGROUND_TERTIARY": [
+          "#000000"
+        ],
+        "BORDER_MUTED": [
+          "#ffffff33"
+        ],
+        "BORDER_STRONG": [
+          "#ffffff4d"
+        ],
+        "BORDER_SUBTLE": [
+          "#ffffff33"
+        ],
+        "CARD_BACKGROUND_DEFAULT": [
+          "#ffffff1a"
+        ],
+        "CARD_PRIMARY_BG": [
+          "#ffffff1a"
+        ],
+        "CARD_SECONDARY_BG": [
+          "#ffffff1a"
+        ],
+        "CHANNELS_DEFAULT": [
+          "#a9b2be"
+        ],
+        "CHANNELTEXTAREA_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHANNEL_ICON": [
+          "#ffffff99"
+        ],
+        "CHANNEL_ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "CHANNEL_ICON_HOVER": [
+          "#d6edff"
+        ],
+        "CHAT_BACKGROUND": [
+          "#000000"
+        ],
+        "CHAT_INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "CHAT_INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "DEPRECATED_CARD_BG": [
+          "#0c0d10"
+        ],
+        "FOCUS_PRIMARY": [
+          "#a8d8ff"
+        ],
+        "FOCUS_SECONDARY": [
+          "#3a3f48"
+        ],
+        "FORM_DESCRIPTION": [
+          "#a9b2be"
+        ],
+        "FORM_HEADER": [
+          "#ced5de"
+        ],
+        "FORM_LABEL": [
+          "#ffffff"
+        ],
+        "FORM_TEXT": [
+          "#e8ecf1"
+        ],
+        "HEADER_PRIMARY": [
+          "#ffffff"
+        ],
+        "HEADER_SECONDARY": [
+          "#ced5de"
+        ],
+        "ICON_ACTIVE": [
+          "#ffffff"
+        ],
+        "ICON_DEFAULT": [
+          "#ffffffc4"
+        ],
+        "ICON_INTERACTIVE": [
+          "#ffffffc4"
+        ],
+        "ICON_MUTED": [
+          "#5b636e"
+        ],
+        "INPUT_BACKGROUND": [
+          "#ffffff1a"
+        ],
+        "INPUT_BORDER": [
+          "#ffffff4d"
+        ],
+        "INPUT_PLACEHOLDER_TEXT": [
+          "#a9b2be"
+        ],
+        "INTERACTIVE_ACTIVE": [
+          "#ffffff"
+        ],
+        "INTERACTIVE_HOVER": [
+          "#d6edff"
+        ],
+        "INTERACTIVE_MUTED": [
+          "#5b636e"
+        ],
+        "INTERACTIVE_NORMAL": [
+          "#ffffffc4"
+        ],
+        "KEYBOARD": [
+          "#000000"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_DEFAULT": [
+          "#a8d8ff24"
+        ],
+        "MESSAGE_MENTIONED_BACKGROUND_HOVER": [
+          "#a8d8ff33"
+        ],
+        "MOBILE_TEXT_HEADING_PRIMARY": [
+          "#ffffff"
+        ],
+        "MOBILE_TEXT_MUTED": [
+          "#a9b2be"
+        ],
+        "MOBILE_TEXT_NORMAL": [
+          "#e8ecf1"
+        ],
+        "MODAL_BACKGROUND": [
+          "#000000"
+        ],
+        "MODAL_FOOTER_BACKGROUND": [
+          "#0c0d10"
+        ],
+        "POPOUT_GREY": [
+          "#14161ae6"
+        ],
+        "POPUP_BG": [
+          "#14161ae6"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND": [
+          "#2f6791"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_ACTIVE": [
+          "#214c6d"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_BACKGROUND_HOVER": [
+          "#285a80"
+        ],
+        "REDESIGN_BUTTON_PRIMARY_TEXT": [
+          "#ffffff"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND": [
+          "#ffffff24"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_ACTIVE": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BACKGROUND_HOVER": [
+          "#ffffff33"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_BORDER": [
+          "#ffffff4d"
+        ],
+        "REDESIGN_BUTTON_SECONDARY_TEXT": [
+          "#e8ecf1"
+        ],
+        "SCROLLBAR_AUTO_THUMB": [
+          "#3a3f48"
+        ],
+        "SCROLLBAR_AUTO_TRACK": [
+          "#16181c"
+        ],
+        "SCROLLBAR_THIN_THUMB": [
+          "#22252b"
+        ],
+        "SPOILER_HIDDEN_BACKGROUND": [
+          "#22252b"
+        ],
+        "SPOILER_REVEALED_BACKGROUND": [
+          "#0c0d10"
+        ],
+        "STATUS_NORMAL": [
+          "#5b636e"
+        ],
+        "TEXT_LINK": [
+          "#a8d8ff"
+        ],
+        "TEXT_MUTED": [
+          "#a9b2be"
+        ],
+        "TEXT_NORMAL": [
+          "#e8ecf1"
+        ],
+        "THREADS_HEADER": [
+          "#ced5de"
+        ],
+        "THREADS_TEXT": [
+          "#e8ecf1"
+        ],
+        "THREAD_CHANNEL_SPINE": [
+          "#22252b"
+        ]
+      },
+      "rawColors": {
+        "PRIMARY_100": "#ffffff",
+        "PRIMARY_200": "#e8ecf1",
+        "PRIMARY_300": "#ced5de",
+        "PRIMARY_360": "#a9b2be",
+        "PRIMARY_400": "#a9b2be",
+        "PRIMARY_500": "#3a3f48",
+        "PRIMARY_600": "#000000",
+        "PRIMARY_630": "#000000",
+        "PRIMARY_660": "#0c0d10",
+        "PRIMARY_700": "#000000",
+        "PRIMARY_800": "#000000",
+        "WHITE_500": "#ffffff",
+        "BRAND_260": "#d6edff",
+        "BRAND_360": "#a8d8ff",
+        "BRAND_500": "#2f6791",
+        "BRAND_560": "#285a80",
+        "PLUM_3": "#ffffff",
+        "PLUM_9": "#ced5de",
+        "PLUM_10": "#ced5de",
+        "PLUM_13": "#a9b2be",
+        "PLUM_16": "#3a3f48",
+        "PLUM_17": "#16181c",
+        "PLUM_18": "#0c0d10",
+        "PLUM_20": "#000000",
+        "PLUM_23": "#000000"
+      },
+      "effect": {
+        "color": "#e4f2ff",
+        "amount": 40,
+        "opacity": 40,
+        "droplets": 80,
+        "dropletSize": 110,
+        "wind": 55
       }
     }
   ],

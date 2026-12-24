@@ -3,16 +3,14 @@ import { memo, ReactNode, useEffect, useMemo, useState } from "react";
 import { Animated, AppState, Easing, Image, StyleSheet, useWindowDimensions, View, ViewStyle } from "react-native";
 
 import drop from "./drop.png";
+import Droplets from "./Droplets";
 import { RainEffectOptions } from "./options";
+import { getWindAngles, WIND_PERIOD } from "./wind";
 
 const AccessibilityStore = findByStoreNameLazy("AccessibilityStore");
 
 const BASE_SPEED = 520; // dp per second
 const MAX_DROPS = 200;
-
-// The wind slowly changes the angle by up to this many degrees, back and forth
-const SWAY_ANGLE = 1.5;
-const SWAY_DURATION = 9000;
 
 // Further layers are slower, smaller and fainter. The closest one has a few large drops which are out of focus.
 // Uneven speeds keep the layers from lining up again, so the loop isn't noticeable.
@@ -97,31 +95,38 @@ const RainLayer = memo(function RainLayer({ options, layer, count, width, height
     );
 });
 
-/** Tilts its content to the slant of the rain, fades it in and lets it sway */
-function Wind({ slant, style, children }: { slant: number; style: ViewStyle; children: ReactNode; }) {
-    const [sway] = useState(() => new Animated.Value(0));
+/** Tilts its content with the wind, and fades it in */
+function Wind({ angles, style, children }: { angles: number[]; style: ViewStyle; children: ReactNode; }) {
+    const [progress] = useState(() => new Animated.Value(0));
     const [opacity] = useState(() => new Animated.Value(0));
+    const [start, setStart] = useState(0);
 
     useEffect(() => {
-        const swayTo = (toValue: number) => Animated.timing(sway, {
-            toValue,
-            duration: SWAY_DURATION,
-            easing: Easing.inOut(Easing.sin),
-            useNativeDriver: true,
-            isInteraction: false,
-        });
+        // The animation always starts at 0, so the angles are shifted to the current time instead
+        setStart((Date.now() % WIND_PERIOD) / WIND_PERIOD);
+        progress.setValue(0);
         const animations = [
-            Animated.loop(Animated.sequence([swayTo(1), swayTo(0)])),
+            Animated.loop(Animated.timing(progress, {
+                toValue: 1,
+                duration: WIND_PERIOD,
+                easing: Easing.linear,
+                useNativeDriver: true,
+                isInteraction: false,
+            })),
             Animated.timing(opacity, { toValue: 1, duration: 800, useNativeDriver: true, isInteraction: false }),
         ];
         animations.forEach(a => a.start());
         return () => animations.forEach(a => a.stop());
-    }, [sway, opacity]);
+    }, [angles, progress, opacity]);
 
-    const rotate = sway.interpolate({
-        inputRange: [0, 1],
-        outputRange: [`${slant - SWAY_ANGLE}deg`, `${slant + SWAY_ANGLE}deg`],
-    });
+    const rotate = useMemo(() => {
+        const steps = angles.length - 1;
+        const first = Math.round(start * steps);
+        return progress.interpolate({
+            inputRange: angles.map((_, i) => i / steps),
+            outputRange: angles.map((_, i) => `${angles[(first + i) % steps].toFixed(3)}deg`),
+        });
+    }, [angles, start, progress]);
 
     return <Animated.View style={[style, { opacity, transform: [{ rotate }] }]}>{children}</Animated.View>;
 }
@@ -139,14 +144,17 @@ function useIsAppActive() {
 
 interface RainEffectProps {
     options: RainEffectOptions;
+    /** Background image, seen through the droplets */
+    image?: string;
     /** Defaults to the window size, which unlike the chat size doesn't change when the keyboard opens */
     width?: number;
     height?: number;
 }
 
-export default memo(function RainEffect({ options, ...size }: RainEffectProps) {
+export default memo(function RainEffect({ options, image, ...size }: RainEffectProps) {
     const active = useIsAppActive();
     const window = useWindowDimensions();
+    const angles = useMemo(() => getWindAngles(options.slant, options.wind), [options.slant, options.wind]);
 
     // Nothing stays mounted while the app is in the background
     if (!active || !options.enabled || AccessibilityStore?.useReducedMotion) return null;
@@ -155,7 +163,7 @@ export default memo(function RainEffect({ options, ...size }: RainEffectProps) {
     const height = size.height ?? window.height;
 
     // The rotated area has to be larger to still cover the corners
-    const angle = (Math.abs(options.slant) + SWAY_ANGLE) * Math.PI / 180;
+    const angle = Math.max(...angles.map(Math.abs)) * Math.PI / 180;
     const areaWidth = width * Math.cos(angle) + height * Math.sin(angle);
     const areaHeight = height * Math.cos(angle) + width * Math.sin(angle) + options.length * 2;
 
@@ -164,8 +172,8 @@ export default memo(function RainEffect({ options, ...size }: RainEffectProps) {
 
     return (
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
-            <Wind
-                slant={options.slant}
+            {options.amount > 0 && <Wind
+                angles={angles}
                 style={{
                     position: "absolute",
                     left: (width - areaWidth) / 2, top: (height - areaHeight) / 2,
@@ -182,7 +190,8 @@ export default memo(function RainEffect({ options, ...size }: RainEffectProps) {
                         height={areaHeight}
                     />
                 ))}
-            </Wind>
+            </Wind>}
+            {options.droplets > 0 && <Droplets options={options} angles={angles} image={image} width={width} height={height} />}
         </View>
     );
 });

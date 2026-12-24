@@ -17,18 +17,27 @@ export interface RainEffectOptions {
     slant: number;
     /** Percentage */
     opacity: number;
+    /** How much the wind changes the angle, as a percentage */
+    wind: number;
+    /** How many drops run down the glass, 0 to turn them off */
+    droplets: number;
+    /** Percentage of the normal size */
+    dropletSize: number;
 }
 
 /** What themes and user settings may provide, everything is optional and unchecked */
 export type EffectDefinition = Partial<Record<keyof RainEffectOptions, unknown>>;
 
 export const RAIN_LIMITS = {
-    amount: { min: 5, max: 150, default: 80 },
+    amount: { min: 0, max: 150, default: 80 },
     speed: { min: 10, max: 200, default: 100 },
     length: { min: 4, max: 80, default: 38 },
     thickness: { min: 1, max: 5, default: 1 },
     slant: { min: -30, max: 30, default: 5 },
     opacity: { min: 5, max: 100, default: 45 },
+    wind: { min: 0, max: 100, default: 45 },
+    droplets: { min: 0, max: 100, default: 0 },
+    dropletSize: { min: 50, max: 200, default: 100 },
 };
 
 export type RainNumberOption = keyof typeof RAIN_LIMITS;
@@ -60,6 +69,9 @@ export function normalizeEffect(definition: EffectDefinition | null | undefined)
         thickness: number("thickness"),
         slant: number("slant"),
         opacity: number("opacity"),
+        wind: number("wind"),
+        droplets: number("droplets"),
+        dropletSize: number("dropletSize"),
     };
 }
 

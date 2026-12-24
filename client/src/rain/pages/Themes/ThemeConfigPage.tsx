@@ -20,6 +20,9 @@ const SLIDERS: { key: RainNumberOption; label: keyof typeof Strings; suffix: str
     { key: "thickness", label: "THEME_EFFECT_THICKNESS", suffix: "px" },
     { key: "slant", label: "THEME_EFFECT_SLANT", suffix: "°" },
     { key: "opacity", label: "THEME_EFFECT_OPACITY", suffix: "%" },
+    { key: "wind", label: "THEME_EFFECT_WIND", suffix: "%" },
+    { key: "droplets", label: "THEME_EFFECT_DROPLETS", suffix: "%" },
+    { key: "dropletSize", label: "THEME_EFFECT_DROPLET_SIZE", suffix: "%" },
 ];
 
 /** Dragging a slider changes the config many times per second, so only apply it after a short pause */
@@ -74,7 +77,7 @@ export default function ThemeConfigPage({ id }: { id: string; }) {
                         backgroundColor: resolved.semanticColors?.CHAT_BACKGROUND?.[0] || semanticColors.BACKGROUND_PRIMARY,
                     }}
                 >
-                    {previewWidth > 0 && <RainEffect options={previewEffect} width={previewWidth} height={PREVIEW_HEIGHT} />}
+                    {previewWidth > 0 && <RainEffect options={previewEffect} image={resolved.background?.url} width={previewWidth} height={PREVIEW_HEIGHT} />}
                 </View>}
 
                 {!!theme.data.variants?.length && <TableRadioGroup
